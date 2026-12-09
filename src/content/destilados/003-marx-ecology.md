@@ -18,7 +18,7 @@ translationKey: "dest003"
 >
 > Foster, John Bellamy [2000], *Marx's Ecology: Materialism and Nature*. Introduction, Madrid: El Viejo Topo, pp. 17–45.
 >
-> **Translation:** Oliver Ferran
+> **Translation:** Oliver Carmenez
 
 
 **A Brief Profile of the Author's Work**

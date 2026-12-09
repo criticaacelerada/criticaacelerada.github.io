@@ -6,6 +6,8 @@ descripcion: "No, It Is Not the End of History, but Neither Is There an Alternat
 
 author: "Diego Giménez Vila"
 role: "Co-agencement node"
+translator: "Oliver Carmenez"
+sourceLanguage: "es"
 
 credits:
   - node: diego-gimenez-vila

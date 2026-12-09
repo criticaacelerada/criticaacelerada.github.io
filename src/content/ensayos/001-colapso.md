@@ -7,7 +7,6 @@ descripcion: "EL COLAPSO COMO OBJETO DE INVESTIGACIÓN EN EL SIGLO XXI"
 
 author: "Oliver Carmenez (Virgo Nocturno)"
 role: "Seed Node"
-translator: "Oliver Carmenez"
 
 language: "es"
 translationKey: "exp001"

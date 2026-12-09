@@ -1,5 +1,5 @@
 ---
-title: "TRANSMISIÓN 006 | EL ACELERACIONISMO COLAPSO, LA MÁQUINA NO"
+title: "El aceleracionismo colapsó, la máquina no"
 description: "El aceleracionismo parece haber finalizado. Pero la automatización, el capitalismo digital y la inteligencia artificial siguen intensificándose. ¿Qué pasó entonces con aquella corriente, y qué vio bien y qué no?"
 pubDate: 2026-11-19
 numero: 6

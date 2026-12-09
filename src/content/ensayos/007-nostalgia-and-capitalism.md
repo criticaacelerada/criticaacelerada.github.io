@@ -6,6 +6,8 @@ descripcion: "Part I. Nostalgia in Late Capitalism"
 
 author: "Diego Giménez Vila"
 role: "Co-agencement node"
+translator: "Oliver Carmenez"
+sourceLanguage: "es"
 
 credits:
   - node: diego-gimenez-vila

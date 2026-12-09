@@ -1,5 +1,5 @@
 ---
-title: "TRANSMISIÓN 3 | Tecnología capitalista"
+title: "Tecnología capitalista"
 description: "Límites y posibilidades de emancipación"
 pubDate: 2026-08-14
 numero: 3

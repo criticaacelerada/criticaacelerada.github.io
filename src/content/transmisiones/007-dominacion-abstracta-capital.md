@@ -1,6 +1,6 @@
 ---
-title: "TRANSMISIÓN 007 | LA DOMINACIÓN ABSTRACTA DEL CAPITAL"
-description: "Por qué no podemos imaginar algo distinto "
+title: "La dominación abstracta del capital"
+description: "Por qué no podemos imaginar algo distinto"
 pubDate: 2026-11-20
 numero: 7
 ---

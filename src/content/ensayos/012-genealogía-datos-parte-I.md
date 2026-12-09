@@ -2,7 +2,7 @@
 title: "La genealogía de los datos"
 date: 2026-11-19
 expediente: 12
-descripcion: "Parte I. El capital ya sabía contar: la ancentral novedad de los datos"
+descripcion: "Parte I. El capital ya sabía contar: la ancestral novedad de los datos"
 
 author: "Oliver Carmenez"
 role: "Seed Node"

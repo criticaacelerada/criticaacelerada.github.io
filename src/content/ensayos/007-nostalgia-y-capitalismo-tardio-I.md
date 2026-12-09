@@ -6,7 +6,6 @@ descripcion: "La nostalgia en el capitalismo tardío"
 
 author: "Diego Giménez Vila"
 role: "NODO DE COAGENCIAMIENTO"
-translator: "Oliver Ferran"
 
 credits:
   - node: diego-gimenez-vila

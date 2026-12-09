@@ -1,12 +1,11 @@
 ---
-title: "Nostalgía y capitalismo tardío: Los espacios liminales como producto cultural nostálgico. Parte III"
+title: "Nostalgia y capitalismo tardío: Los espacios liminales como producto cultural nostálgico. Parte III"
 date: 2026-09-29
 expediente: 9
 descripcion: "Espacios liminales: Contextualización del fenómeno artístico"
 
 author: "Diego Giménez Vila"
 role: "NODO DE COAGENCIAMIENTO"
-translator: "Oliver Ferran"
 
 credits:
   - node: diego-gimenez-vila

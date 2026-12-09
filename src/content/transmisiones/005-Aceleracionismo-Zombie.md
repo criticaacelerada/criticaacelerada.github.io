@@ -1,5 +1,5 @@
 ---
-title: "TRANSMISIÓN 005 | EL ACELERACIONISMO ES UN FRANKENSTEIN ZOMBI"
+title: "El aceleracionismo es un Frankenstein zombi"
 description: "Nick Land, El Afuera y la Extinción del sujeto"
 pubDate: 2026-09-28
 numero: 5

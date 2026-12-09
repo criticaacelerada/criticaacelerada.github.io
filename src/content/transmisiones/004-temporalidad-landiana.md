@@ -1,5 +1,5 @@
 ---
-title: "TRANSMISIÓN 4 | EL FIN DEL TIEMPO CRONOLÓGICO"
+title: "El fin del tiempo cronológico"
 description: "Nick Land y la aceleración del tiempo"
 pubDate: 2026-09-04
 numero: 4

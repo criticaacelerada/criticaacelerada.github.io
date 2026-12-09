@@ -2,11 +2,10 @@
 title: "Claves para una ontología económico-trascendental del capitalismo"
 date: 2026-08-19
 expediente: 4
-descripcion: "Por una compresión realista del cambio constante"
+descripcion: "Por una comprensión realista del cambio constante"
 
 author: "Diego Giménez Vila"
 role: "NODO DE COAGENCIAMIENTO"
-translator: "Oliver Ferran"
 
 credits:
   - node: diego-gimenez-vila

@@ -6,7 +6,6 @@ descripcion: "No, no es el fin de la historia, pero tampoco hay alternativa"
 
 author: "Diego Giménez Vila"
 role: "NODO DE COAGENCIAMIENTO"
-translator: "Oliver Ferran"
 
 credits:
   - node: diego-gimenez-vila

@@ -21,7 +21,7 @@ translationKey: "dest006"
 >
 
 
-**Semblanza al trabajo del autora**
+**Semblanza del autor**
 
 **Jorge Riechmann** es profesor titular en el Departamento de Filosofía de la Universidad Autónoma de Madrid. Miembro de Ecologistas en Acción Sierras (Comunidad de Madrid).
 

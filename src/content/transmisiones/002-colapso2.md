@@ -1,5 +1,5 @@
 ---
-title: "TRANSMISIÓN 2 | El colapso NO es lo que han contado"
+title: "El colapso no es lo que han contado"
 description: "El colapso no es una suma de catástrofes. La temporalidad del capitalismo no es cronológica: es un tanto reptiliana"
 pubDate: 2026-08-04
 numero: 2
