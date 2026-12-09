@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchiveFilterBar from "../../components/ArchiveFilterBar.astro";
 import { getCollection } from "astro:content";
 import { formatShortDate } from "../../lib/editorial";
 import alicuotasVisual from "../../assets/images/alicuotas.png";
@@ -37,6 +38,13 @@ const alicuotas = Array.from(grupos.values())
       b.principal.data.numero - a.principal.data.numero ||
       b.principal.data.pubDate.getTime() - a.principal.data.pubDate.getTime()
   );
+
+const countConEn = alicuotas.filter((a) => a.idiomas.length > 1).length;
+
+const filterOptions = [
+  { id: "all", label: "TODOS", count: alicuotas.length },
+  { id: "en", label: "CON VERSIÓN EN", count: countConEn },
+].filter((f) => f.id === "all" || f.count > 0);
 ---
 
 <BaseLayout
@@ -74,7 +82,13 @@ const alicuotas = Array.from(grupos.values())
         </div>
       </section>
 
-      <section class="archive-list">
+      <section class="archive-list" id="alicuotas-list">
+        <ArchiveFilterBar
+          filters={filterOptions}
+          listId="alicuotas-list"
+          totalLabel="MUESTRAS"
+        />
+
         <div class="archive-list-header">
           <span>AE</span>
           <span>MUESTRA</span>
@@ -82,8 +96,11 @@ const alicuotas = Array.from(grupos.values())
         </div>
 
         {
-          alicuotas.map(({ principal, idiomas }) => (
-            <article class="essay">
+          alicuotas.map(({ principal, idiomas }) => {
+            const tags = idiomas.length > 1 ? "en" : "solo-es";
+
+            return (
+            <article class="essay" data-filter-tags={tags}>
               <div class="number">
                 AE—{String(principal.data.numero).padStart(3, "0")}
               </div>
@@ -129,7 +146,8 @@ const alicuotas = Array.from(grupos.values())
                 )}
               </div>
             </article>
-          ))
+            );
+          })
         }
       </section>
     </div>

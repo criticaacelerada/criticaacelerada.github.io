@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchiveFilterBar from "../../components/ArchiveFilterBar.astro";
 import { getCollection } from "astro:content";
 import { formatShortDate } from "../../lib/editorial";
 import expedientesVisual from "../../assets/images/expedientes.png";
@@ -41,6 +42,19 @@ const expedientes = Array.from(grupos.values())
     };
   })
   .sort((a, b) => b.principal.data.expediente - a.principal.data.expediente);
+
+const countTraducciones = expedientes.filter((e) =>
+  Boolean(e.principal.data.translator)
+).length;
+const countEnsayos = expedientes.length - countTraducciones;
+const countConEn = expedientes.filter((e) => e.idiomas.length > 1).length;
+
+const filterOptions = [
+  { id: "all", label: "TODOS", count: expedientes.length },
+  { id: "ensayo", label: "ENSAYOS", count: countEnsayos },
+  { id: "traduccion", label: "TRADUCCIONES", count: countTraducciones },
+  { id: "en", label: "CON VERSIÓN EN", count: countConEn },
+].filter((f) => f.id === "all" || f.count > 0);
 ---
 
 <BaseLayout
@@ -78,7 +92,13 @@ const expedientes = Array.from(grupos.values())
         </div>
       </section>
 
-      <section class="archive-list">
+      <section class="archive-list" id="expedientes-list">
+        <ArchiveFilterBar
+          filters={filterOptions}
+          listId="expedientes-list"
+          totalLabel="DOCUMENTOS"
+        />
+
         <div class="archive-list-header">
           <span>N.º</span>
           <span>DOCUMENTO</span>
@@ -86,8 +106,14 @@ const expedientes = Array.from(grupos.values())
         </div>
 
         {
-          expedientes.map(({ principal, idiomas }) => (
-            <article class="essay">
+          expedientes.map(({ principal, idiomas }) => {
+            const tags = [
+              principal.data.translator ? "traduccion" : "ensayo",
+              ...(idiomas.length > 1 ? ["en"] : []),
+            ].join(" ");
+
+            return (
+            <article class="essay" data-filter-tags={tags}>
               <div class="number">
                 {String(principal.data.expediente).padStart(3, "0")}
               </div>
@@ -136,7 +162,8 @@ const expedientes = Array.from(grupos.values())
                 )}
               </div>
             </article>
-          ))
+            );
+          })
         }
       </section>
     </div>

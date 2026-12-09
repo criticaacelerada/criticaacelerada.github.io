@@ -1,0 +1,175 @@
+---
+interface Props {
+  youtubeId: string;
+  title: string;
+  duration?: string;
+  label?: string;
+}
+
+const {
+  youtubeId,
+  title,
+  duration,
+  label = "REPRODUCIR SEÑAL",
+} = Astro.props;
+
+const thumbUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+---
+
+<div
+  class="lite-youtube"
+  data-lite-youtube={youtubeId}
+  data-lite-title={title}
+>
+  <button
+    type="button"
+    class="lite-youtube-trigger"
+    aria-label={`Reproducir: ${title}`}
+  >
+    <img
+      src={thumbUrl}
+      alt=""
+      class="lite-youtube-thumb"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="lite-youtube-scrim" aria-hidden="true"></span>
+    <span class="lite-youtube-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16">
+        <polygon points="6,4 20,12 6,20"></polygon>
+      </svg>
+      <span>{label}</span>
+    </span>
+    {duration && <span class="lite-youtube-duration">{duration}</span>}
+  </button>
+</div>
+
+<script>
+  const players = document.querySelectorAll<HTMLElement>("[data-lite-youtube]");
+
+  for (const player of players) {
+    if (player.hasAttribute("data-lite-init")) continue;
+    player.setAttribute("data-lite-init", "true");
+
+    const trigger = player.querySelector<HTMLButtonElement>(".lite-youtube-trigger");
+    const videoId = player.dataset.liteYoutube;
+    const title = player.dataset.liteTitle ?? "Video de YouTube";
+
+    if (!trigger || !videoId) continue;
+
+    trigger.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.className = "lite-youtube-iframe";
+
+      player.innerHTML = "";
+      player.appendChild(iframe);
+      player.classList.add("is-playing");
+    });
+  }
+</script>
+
+<style>
+  .lite-youtube {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .lite-youtube-trigger {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .lite-youtube-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.18) contrast(1.06) brightness(0.84);
+    transition: filter 0.3s ease, transform 0.35s ease;
+  }
+
+  .lite-youtube-trigger:hover .lite-youtube-thumb,
+  .lite-youtube-trigger:focus-visible .lite-youtube-thumb {
+    filter: saturate(0.95) contrast(1.04) brightness(0.92);
+    transform: scale(1.015);
+  }
+
+  .lite-youtube-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.34);
+    transition: background-color 0.25s ease;
+  }
+
+  .lite-youtube-trigger:hover .lite-youtube-scrim {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .lite-youtube-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1.25rem;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lite-youtube-play svg {
+    fill: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .lite-youtube-trigger:hover .lite-youtube-play,
+  .lite-youtube-trigger:focus-visible .lite-youtube-play {
+    border-color: var(--accent);
+    background: #000000;
+  }
+
+  .lite-youtube-duration {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.25rem 0.55rem;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid var(--border);
+    color: var(--text-body);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lite-youtube :global(.lite-youtube-iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LiteYouTube from "../../components/LiteYouTube.astro";
 import { formatEditorialDate } from "../../lib/editorial";
 
 export async function getStaticPaths() {
@@ -57,6 +58,9 @@ const formattedDate = formatEditorialDate(transmision.data.pubDate, "es");
         <div class="broadcast-meta">
           <span>CRÍTICA ACELERADA</span>
           <span>ARCHIVO AUDIOVISUAL</span>
+          {transmision.data.duration && (
+            <span>DURACIÓN: {transmision.data.duration}</span>
+          )}
           <time datetime={transmision.data.pubDate.toISOString().slice(0, 10)}>
             {formattedDate}
           </time>
@@ -83,6 +87,18 @@ const formattedDate = formatEditorialDate(transmision.data.pubDate, "es");
 
         <article class="broadcast-content">
           <Content />
+
+          {
+            transmision.data.youtubeId && (
+              <div class="broadcast-player">
+                <LiteYouTube
+                  youtubeId={transmision.data.youtubeId}
+                  title={transmision.data.title}
+                  duration={transmision.data.duration}
+                />
+              </div>
+            )
+          }
 
           <div class="case-mobile-actions">
             <a class="broadcast-back-link" href="/transmisiones">

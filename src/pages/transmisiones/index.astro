@@ -50,18 +50,41 @@ const transmisiones = (await getCollection("transmisiones")).sort(
       </section>
 
       <section class="transmissions-list">
-        <div class="transmissions-list-header">
+        <div class="transmissions-list-header is-media">
           <span>N.º</span>
+          <span>SEÑAL</span>
           <span>TRANSMISIÓN</span>
           <span>ACCESO</span>
         </div>
 
         {
           transmisiones.map((transmision) => (
-            <article class="transmission-entry">
+            <article class="transmission-entry is-media">
               <div class="number">
                 {String(transmision.data.numero).padStart(3, "0")}
               </div>
+
+              <a
+                class="transmission-thumb"
+                href={`/transmisiones/${transmision.id}`}
+                aria-label={`Ver transmisión ${transmision.data.title}`}
+              >
+                {transmision.data.youtubeId ? (
+                  <img
+                    src={`https://i.ytimg.com/vi/${transmision.data.youtubeId}/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="transmission-thumb-empty" aria-hidden="true" />
+                )}
+                {transmision.data.duration && (
+                  <span class="transmission-duration">
+                    {transmision.data.duration}
+                  </span>
+                )}
+              </a>
 
               <div class="content">
                 <h2>
@@ -77,6 +100,9 @@ const transmisiones = (await getCollection("transmisiones")).sort(
                   <time datetime={transmision.data.pubDate.toISOString().slice(0, 10)}>
                     {formatShortDate(transmision.data.pubDate)}
                   </time>
+                  {transmision.data.duration && (
+                    <span>{transmision.data.duration}</span>
+                  )}
                 </div>
               </div>
 

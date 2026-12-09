@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchiveFilterBar from "../../components/ArchiveFilterBar.astro";
 import { getCollection } from "astro:content";
 import { formatShortDate } from "../../lib/editorial";
 import destiladosVisual from "../../assets/images/destilados.png";
@@ -37,6 +38,15 @@ const destilados = Array.from(grupos.values())
       b.principal.data.numero - a.principal.data.numero ||
       b.principal.data.pubDate.getTime() - a.principal.data.pubDate.getTime()
   );
+
+const countConEn = destilados.filter((d) => d.idiomas.length > 1).length;
+const countSoloEs = destilados.length - countConEn;
+
+const filterOptions = [
+  { id: "all", label: "TODOS", count: destilados.length },
+  { id: "en", label: "CON VERSIÓN EN", count: countConEn },
+  { id: "solo-es", label: "SOLO ES", count: countSoloEs },
+].filter((f) => f.id === "all" || f.count > 0);
 ---
 
 <BaseLayout
@@ -74,7 +84,13 @@ const destilados = Array.from(grupos.values())
         </div>
       </section>
 
-      <section class="archive-list">
+      <section class="archive-list" id="destilados-list">
+        <ArchiveFilterBar
+          filters={filterOptions}
+          listId="destilados-list"
+          totalLabel="DOCUMENTOS"
+        />
+
         <div class="archive-list-header">
           <span>N.º</span>
           <span>DOCUMENTO</span>
@@ -82,8 +98,11 @@ const destilados = Array.from(grupos.values())
         </div>
 
         {
-          destilados.map(({ principal, idiomas }) => (
-            <article class="essay">
+          destilados.map(({ principal, idiomas }) => {
+            const tags = idiomas.length > 1 ? "en" : "solo-es";
+
+            return (
+            <article class="essay" data-filter-tags={tags}>
               <div class="number">
                 {String(principal.data.numero).padStart(3, "0")}
               </div>
@@ -129,7 +148,8 @@ const destilados = Array.from(grupos.values())
                 )}
               </div>
             </article>
-          ))
+            );
+          })
         }
       </section>
     </div>

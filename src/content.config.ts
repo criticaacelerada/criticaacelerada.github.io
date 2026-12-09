@@ -84,6 +84,8 @@ const transmisiones = defineCollection({
     description: z.string(),
     pubDate: z.date(),
     numero: z.number(),
+    youtubeId: z.string().optional(),
+    duration: z.string().optional(),
 
     credits: creditsSchema,
   }),
