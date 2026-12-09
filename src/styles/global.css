@@ -1544,3 +1544,316 @@ html[lang="en"] .case-content .footnotes::before {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   SEPARATA IMPRIMIBLE (@media print)
+============================================================ */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 2.2cm 2.1cm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    color-scheme: light;
+    font-size: 10.5pt;
+    line-height: 1.58;
+  }
+
+  .site-masthead,
+  .nav-backdrop,
+  .nav-drawer,
+  .reading-progress,
+  .site-footer,
+  .case-breadcrumb,
+  .case-sidebar,
+  .broadcast-sidebar,
+  .case-lang-bar,
+  .case-mobile-actions,
+  .case-pagination,
+  .toc-mobile,
+  .archivo-audiovisual,
+  .broadcast-content .video,
+  .broadcast-content iframe,
+  .copy-citation,
+  .case-number,
+  .broadcast-number {
+    display: none !important;
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .case-page,
+  .broadcast-page {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .case-header::before,
+  .broadcast-header::before {
+    content: "CRÍTICA ACELERADA · LABORATORIO DE ECONOMÍA POLÍTICA Y FILOSOFÍA DEL CAPITALISMO CONTEMPORÁNEO";
+    display: block;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 0.5pt solid #999999;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.1em;
+    color: #555555;
+  }
+
+  .case-header,
+  .broadcast-header {
+    padding: 0 0 1.25rem;
+    border-bottom: 1pt solid #111111;
+  }
+
+  .case-header-top,
+  .broadcast-header-top {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 0.5pt solid #cccccc;
+  }
+
+  .eyebrow,
+  .case-status,
+  .broadcast-status,
+  .translation-label {
+    color: #333333 !important;
+    font-size: 8pt;
+  }
+
+  .case-title-grid,
+  .broadcast-title-grid {
+    display: block;
+  }
+
+  .case-title-block,
+  .broadcast-title-block {
+    max-width: none;
+  }
+
+  .case-title-block h1,
+  .broadcast-title-block h1 {
+    font-family: var(--font-serif);
+    font-size: 23pt !important;
+    line-height: 1.12;
+    color: #000000 !important;
+    margin-bottom: 0.7rem;
+  }
+
+  .case-description,
+  .broadcast-description,
+  .translation-credit {
+    max-width: none;
+    color: #333333 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .translation-credit strong {
+    color: #000000 !important;
+  }
+
+  .case-meta,
+  .broadcast-meta {
+    margin-top: 1rem;
+    padding-top: 0.65rem;
+    border-top: 0.5pt solid #cccccc;
+    color: #444444 !important;
+    font-size: 8pt;
+  }
+
+  .case-meta a,
+  .translation-credit a {
+    color: #111111 !important;
+    border-bottom: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .case-layout,
+  .broadcast-layout {
+    display: block !important;
+    padding-top: 1.5rem !important;
+  }
+
+  .case-content,
+  .broadcast-content {
+    max-width: none !important;
+    color: #111111 !important;
+  }
+
+  .case-content h1,
+  .case-content h2,
+  .case-content h3,
+  .case-content h4,
+  .broadcast-content h1,
+  .broadcast-content h2,
+  .broadcast-content h3,
+  .broadcast-content h4 {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .case-content h2,
+  .broadcast-content h2 {
+    font-size: 15pt;
+    margin: 1.8rem 0 0.65rem;
+  }
+
+  .case-content h3,
+  .broadcast-content h3 {
+    font-size: 12.5pt;
+    margin: 1.4rem 0 0.5rem;
+  }
+
+  .case-content p,
+  .case-content ul,
+  .case-content ol,
+  .broadcast-content p,
+  .broadcast-content ul,
+  .broadcast-content ol {
+    font-family: var(--font-serif);
+    font-size: 10.5pt !important;
+    line-height: 1.58 !important;
+    color: #111111 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .case-content p,
+  .broadcast-content p {
+    margin-bottom: 0.85rem;
+  }
+
+  .case-content strong,
+  .broadcast-content strong {
+    color: #000000 !important;
+  }
+
+  .case-content a,
+  .broadcast-content a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #777777 !important;
+  }
+
+  .case-content a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #555555;
+    word-break: break-all;
+  }
+
+  .case-content blockquote,
+  .broadcast-content blockquote {
+    margin: 1.15rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 1.5pt solid #444444;
+    color: #222222 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .case-content blockquote p,
+  .broadcast-content blockquote p {
+    font-size: 9.8pt !important;
+    line-height: 1.52 !important;
+    color: #222222 !important;
+  }
+
+  .case-content figure,
+  .case-content table,
+  .case-content pre,
+  .case-content .katex-display {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .case-content img {
+    border: 0.5pt solid #cccccc;
+    max-height: 16cm;
+    object-fit: contain;
+  }
+
+  .case-content img[src$=".svg"] {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  .case-content figcaption,
+  .case-content p:has(> img:only-child) + p:has(> em:only-child) {
+    border-left: 1pt solid #666666;
+    color: #444444 !important;
+    font-size: 8.5pt !important;
+  }
+
+  .case-content table {
+    display: table;
+    width: 100%;
+    overflow: visible;
+    border-top: 1pt solid #111111;
+    border-bottom: 1pt solid #111111;
+    font-size: 8.8pt !important;
+  }
+
+  .case-content th {
+    color: #000000 !important;
+    border-bottom: 1pt solid #111111;
+    font-size: 8pt;
+  }
+
+  .case-content td {
+    color: #111111 !important;
+    border-bottom: 0.5pt solid #cccccc;
+  }
+
+  .case-content pre,
+  .case-content code,
+  .case-content .katex-display {
+    background: transparent !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+  }
+
+  .case-content sup,
+  .case-content sup a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  .case-content .footnotes {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 0.75pt solid #333333;
+  }
+
+  .case-content .footnotes::before {
+    color: #333333 !important;
+  }
+
+  .case-content .footnotes p,
+  .case-content .footnotes li {
+    font-size: 8.8pt !important;
+    line-height: 1.5 !important;
+    color: #333333 !important;
+  }
+
+  .case-content .footnotes a[data-footnote-backref] {
+    display: none !important;
+  }
+
+  .case-content hr {
+    border-top: 0.5pt solid #cccccc;
+    margin: 1.5rem 0;
+  }
+}

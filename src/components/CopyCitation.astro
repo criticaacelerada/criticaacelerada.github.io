@@ -7,6 +7,7 @@ interface Props {
 const { citation, lang = "es" } = Astro.props;
 const defaultLabel = lang === "en" ? "COPY CITATION" : "COPIAR CITA";
 const copiedLabel = lang === "en" ? "CITATION COPIED ✓" : "CITA COPIADA ✓";
+const printLabel = lang === "en" ? "PRINT / PDF" : "IMPRIMIR / PDF";
 ---
 
 <div class="copy-citation">
@@ -29,6 +30,26 @@ const copiedLabel = lang === "en" ? "CITATION COPIED ✓" : "CITA COPIADA ✓";
     </svg>
     <span data-copy-citation-text>{defaultLabel}</span>
   </button>
+
+  <button
+    type="button"
+    class="copy-citation-btn print-article-btn"
+    data-print-article
+  >
+    <svg
+      class="copy-citation-icon"
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      aria-hidden="true"
+    >
+      <path d="M6 9V3h12v6"></path>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="7"></rect>
+    </svg>
+    <span>{printLabel}</span>
+  </button>
+
   <span class="sr-only" aria-live="polite" data-copy-citation-live></span>
 </div>
 
@@ -83,10 +104,25 @@ const copiedLabel = lang === "en" ? "CITATION COPIED ✓" : "CITA COPIADA ✓";
       }
     });
   }
+
+  const printButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-print-article]"
+  );
+
+  for (const button of printButtons) {
+    if (button.hasAttribute("data-print-init")) continue;
+    button.setAttribute("data-print-init", "true");
+    button.addEventListener("click", () => {
+      window.print();
+    });
+  }
 </script>
 
 <style>
   .copy-citation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-top: 1.25rem;
   }
 
@@ -95,7 +131,7 @@ const copiedLabel = lang === "en" ? "CITATION COPIED ✓" : "CITA COPIADA ✓";
     align-items: center;
     gap: 0.55rem;
     min-height: 44px;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.85rem;
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--muted);
