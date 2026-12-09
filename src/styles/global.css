@@ -175,7 +175,7 @@ img {
   width: min(var(--max-width), calc(100% - var(--gutter)));
   margin: 5rem auto 3rem;
   padding-top: 2.5rem;
-  border-top: 2px solid var(--accent);
+  border-top: 1px solid var(--border-strong);
 }
 
 .footer-social {
@@ -395,10 +395,10 @@ img {
 .archive-list-header,
 .transmissions-list-header {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 170px;
+  grid-template-columns: 124px minmax(0, 1fr) 170px;
   gap: 2rem;
   padding: 0 0 0.9rem;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--border-strong);
   color: var(--meta);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -415,7 +415,7 @@ img {
 .transmission-entry {
   position: relative;
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 170px;
+  grid-template-columns: 124px minmax(0, 1fr) 170px;
   align-items: start;
   gap: 2rem;
   padding: 2rem 0;
@@ -434,9 +434,10 @@ img {
   padding-top: 0.2rem;
   color: var(--meta);
   font-family: var(--font-mono);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.1;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   transition: color 0.2s ease;
 }
@@ -452,8 +453,8 @@ img {
   min-width: 0;
 }
 
-.archive-list .content h3,
-.transmission-entry .content h3 {
+.archive-list .content h2,
+.transmission-entry .content h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 2.5vw, 1.95rem);
@@ -463,14 +464,14 @@ img {
   color: var(--text);
 }
 
-.archive-list .content h3 a,
-.transmission-entry .content h3 a {
+.archive-list .content h2 a,
+.transmission-entry .content h2 a {
   color: inherit;
   transition: color 0.2s ease;
 }
 
-.archive-list .content h3 a:hover,
-.transmission-entry .content h3 a:hover {
+.archive-list .content h2 a:hover,
+.transmission-entry .content h2 a:hover {
   color: var(--accent-text);
 }
 
@@ -520,7 +521,7 @@ img {
   .transmissions-list-header,
   .archive-list .essay,
   .transmission-entry {
-    grid-template-columns: 80px minmax(0, 1fr) 136px;
+    grid-template-columns: 112px minmax(0, 1fr) 144px;
     gap: 1.25rem;
   }
 }

@@ -8,6 +8,7 @@ import ArticlePagination from "../../components/ArticlePagination.astro";
 import {
   buildCitation,
   estimateReadingTime,
+  findNodeByName,
   formatEditorialDate,
   hasMathContent,
 } from "../../lib/editorial";
@@ -51,6 +52,7 @@ const { Content, headings } = await render(destilado);
 const lang = destilado.data.language ?? "es";
 const isEnglish = lang === "en";
 const numero = String(destilado.data.numero).padStart(3, "0");
+const extractorNode = findNodeByName(destilado.data.destiladoPor);
 const formattedDate = formatEditorialDate(destilado.data.pubDate, lang);
 const readingTime = estimateReadingTime(destilado.body, lang);
 const loadKatex = hasMathContent(destilado.body);
@@ -143,9 +145,14 @@ const nextTarget = nextDestilado
           <span>{destilado.data.autor}</span>
           <span>{destilado.data.obra}</span>
           <span>
-            {isEnglish
-              ? `EXTRACTION: ${destilado.data.destiladoPor}`
-              : `EXTRACCIÓN: ${destilado.data.destiladoPor}`}
+            {isEnglish ? "EXTRACTION: " : "EXTRACCIÓN: "}
+            {extractorNode ? (
+              <a href={`/nodos/${extractorNode.slug}`}>
+                {destilado.data.destiladoPor}
+              </a>
+            ) : (
+              destilado.data.destiladoPor
+            )}
           </span>
           <time datetime={destilado.data.pubDate.toISOString().slice(0, 10)}>
             {formattedDate}

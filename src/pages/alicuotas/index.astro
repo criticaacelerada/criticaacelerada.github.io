@@ -34,6 +34,7 @@ const alicuotas = Array.from(grupos.values())
   })
   .sort(
     (a, b) =>
+      b.principal.data.numero - a.principal.data.numero ||
       b.principal.data.pubDate.getTime() - a.principal.data.pubDate.getTime()
   );
 ---
@@ -47,8 +48,8 @@ const alicuotas = Array.from(grupos.values())
     <div class="container">
       <section class="archive-hero">
         <div class="archive-intro">
-          <p class="eyebrow">ALÍCUOTAS EXPERIMENTALES</p>
-          <h1>Archivo</h1>
+          <p class="eyebrow">CA / 04 · ARCHIVO EXPERIMENTAL</p>
+          <h1>Alícuotas Experimentales</h1>
           <p class="mission">
             Fragmentos, intervenciones y muestras textuales que experimentan con
             las formas, los lenguajes y los límites de la producción crítica.
@@ -88,11 +89,11 @@ const alicuotas = Array.from(grupos.values())
               </div>
 
               <div class="content">
-                <h3>
+                <h2>
                   <a href={`/alicuotas/${principal.id}`}>
                     {principal.data.title}
                   </a>
-                </h3>
+                </h2>
 
                 <p>{principal.data.description}</p>
 

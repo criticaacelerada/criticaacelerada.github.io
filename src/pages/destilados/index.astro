@@ -34,6 +34,7 @@ const destilados = Array.from(grupos.values())
   })
   .sort(
     (a, b) =>
+      b.principal.data.numero - a.principal.data.numero ||
       b.principal.data.pubDate.getTime() - a.principal.data.pubDate.getTime()
   );
 ---
@@ -47,8 +48,8 @@ const destilados = Array.from(grupos.values())
     <div class="container">
       <section class="archive-hero">
         <div class="archive-intro">
-          <p class="eyebrow">DESTILADOS</p>
-          <h1>Archivo</h1>
+          <p class="eyebrow">CA / 03 · ARCHIVO DESTILADO</p>
+          <h1>Destilados</h1>
           <p class="mission">
             Síntesis críticas de libros, artículos y textos relevantes para las
             líneas de investigación del laboratorio.
@@ -88,11 +89,11 @@ const destilados = Array.from(grupos.values())
               </div>
 
               <div class="content">
-                <h3>
+                <h2>
                   <a href={`/destilados/${principal.id}`}>
                     {principal.data.title}
                   </a>
-                </h3>
+                </h2>
 
                 <p>{principal.data.description}</p>
 

@@ -195,9 +195,12 @@ const isActive = (href: string) =>
 
   <div class="nav-drawer-foot">
     <span>CRÍTICA ACELERADA</span>
-    <a href="mailto:critica.acelerada@tutamail.com">
-      critica.acelerada@tutamail.com
-    </a>
+    <div class="nav-drawer-foot-links">
+      <a href="mailto:critica.acelerada@tutamail.com">
+        critica.acelerada@tutamail.com
+      </a>
+      <a href="/rss.xml" class="nav-drawer-rss">FEED RSS ↗</a>
+    </div>
   </div>
 </aside>
 
@@ -256,8 +259,31 @@ const isActive = (href: string) =>
     backdrop.addEventListener("click", () => closeDrawer());
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !drawer.hidden) {
+      if (drawer.hidden) return;
+
+      if (event.key === "Escape") {
         closeDrawer();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusables = Array.from(
+          drawer.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -580,14 +606,27 @@ const isActive = (href: string) =>
     color: var(--meta);
   }
 
+  .nav-drawer-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+
   .nav-drawer-foot a {
     color: var(--muted);
     letter-spacing: 0.04em;
     transition: color 0.2s ease;
   }
 
-  .nav-drawer-foot a:hover {
+  .nav-drawer-foot a.nav-drawer-rss {
     color: var(--accent-text);
+    letter-spacing: 0.12em;
+  }
+
+  .nav-drawer-foot a:hover {
+    color: var(--text);
   }
 
   @media (max-width: 768px) {

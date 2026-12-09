@@ -6,7 +6,9 @@ import { formatShortDate } from "../../lib/editorial";
 import transmisionesVisual from "../../assets/images/transmisiones.png";
 
 const transmisiones = (await getCollection("transmisiones")).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  (a, b) =>
+    b.data.numero - a.data.numero ||
+    b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
 ---
 
@@ -19,8 +21,8 @@ const transmisiones = (await getCollection("transmisiones")).sort(
     <div class="container">
       <section class="transmissions-hero">
         <div class="transmissions-intro">
-          <p class="eyebrow">TRANSMISIONES</p>
-          <h1>Archivo Audiovisual</h1>
+          <p class="eyebrow">CA / 02 · ARCHIVO AUDIOVISUAL</p>
+          <h1>Transmisiones</h1>
           <p class="mission">
             Conversaciones, monólogos y registros audiovisuales producidos por el
             laboratorio.
@@ -62,11 +64,11 @@ const transmisiones = (await getCollection("transmisiones")).sort(
               </div>
 
               <div class="content">
-                <h3>
+                <h2>
                   <a href={`/transmisiones/${transmision.id}`}>
                     {transmision.data.title}
                   </a>
-                </h3>
+                </h2>
 
                 <p>{transmision.data.description}</p>
 
