@@ -3,9 +3,23 @@ import { nodes } from "../data/nodos";
 
 interface Props {
   currentPath?: string;
+  runningCode?: string;
+  runningTitle?: string;
 }
 
-const { currentPath = Astro.url.pathname } = Astro.props;
+const {
+  currentPath = Astro.url.pathname,
+  runningCode,
+  runningTitle,
+} = Astro.props;
+
+const desktopLinks = [
+  { label: "Expedientes", href: "/expedientes" },
+  { label: "Transmisiones", href: "/transmisiones" },
+  { label: "Destilados", href: "/destilados" },
+  { label: "Alícuotas", href: "/alicuotas" },
+  { label: "Micelio", href: "/#micelio", matchPrefix: "/nodos/" },
+];
 
 const archiveLinks = [
   {
@@ -34,13 +48,17 @@ const archiveLinks = [
   },
 ];
 
-const isActive = (href: string) =>
-  href === "/"
+const isActive = (href: string, matchPrefix?: string) => {
+  if (matchPrefix && currentPath.startsWith(matchPrefix)) return true;
+  return href === "/"
     ? currentPath === "/"
     : currentPath === href || currentPath.startsWith(`${href}/`);
+};
+
+const hasRunningHeader = Boolean(runningTitle);
 ---
 
-<header class="site-masthead">
+<header class="site-masthead" data-masthead data-has-running={hasRunningHeader ? "true" : undefined}>
   <div class="masthead-inner">
     <a class="masthead-brand" href="/" aria-label="Crítica Acelerada — Inicio">
       <svg
@@ -84,6 +102,33 @@ const isActive = (href: string) =>
       </svg>
       <span class="masthead-wordmark">Crítica Acelerada</span>
     </a>
+
+    <nav class="masthead-nav" aria-label="Secciones principales">
+      {
+        desktopLinks.map((item) => {
+          const active = isActive(item.href, item.matchPrefix);
+          return (
+            <a
+              href={item.href}
+              class:list={["masthead-nav-link", { "is-active": active }]}
+              aria-current={active ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    {
+      hasRunningHeader && (
+        <div class="masthead-running" aria-hidden="true">
+          {runningCode && <span class="masthead-running-code">{runningCode}</span>}
+          {runningCode && <span class="masthead-running-sep">·</span>}
+          <span class="masthead-running-title">{runningTitle}</span>
+        </div>
+      )
+    }
 
     <button
       type="button"
@@ -291,6 +336,25 @@ const isActive = (href: string) =>
       link.addEventListener("click", () => closeDrawer(false));
     });
   }
+
+  const masthead = document.querySelector<HTMLElement>("[data-masthead][data-has-running]");
+  const articleHeading = document.querySelector<HTMLElement>(
+    ".case-header h1, .broadcast-header h1"
+  );
+
+  if (masthead && articleHeading && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const pastHeading = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        masthead.classList.toggle("is-reading", pastHeading);
+      },
+      { rootMargin: "-62px 0px 0px 0px", threshold: 0 }
+    );
+
+    observer.observe(articleHeading);
+  }
 </script>
 
 <style>
@@ -298,6 +362,7 @@ const isActive = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 900;
+    view-transition-name: site-masthead;
     background: rgba(0, 0, 0, 0.94);
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--border);
@@ -306,6 +371,7 @@ const isActive = (href: string) =>
   }
 
   .masthead-inner {
+    position: relative;
     width: min(var(--max-width), calc(100% - var(--gutter)));
     height: 58px;
     margin-inline: auto;
@@ -316,12 +382,111 @@ const isActive = (href: string) =>
   }
 
   .masthead-brand {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     min-height: 44px;
     color: var(--text);
     text-decoration: none;
+  }
+
+  .masthead-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-left: auto;
+    transition: opacity 0.2s ease;
+  }
+
+  .masthead-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .masthead-nav-link:hover,
+  .masthead-nav-link.is-active {
+    color: var(--text);
+  }
+
+  .masthead-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+  }
+
+  .masthead-nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .masthead-running {
+    position: absolute;
+    left: 225px;
+    right: 112px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .masthead-running-code {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .masthead-running-sep {
+    flex-shrink: 0;
+    color: var(--meta);
+  }
+
+  .masthead-running-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--text-body);
+  }
+
+  .site-masthead.is-reading .masthead-nav {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site-masthead.is-reading .masthead-running {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .site-masthead.is-reading .masthead-toggle {
+    display: inline-flex;
   }
 
   .masthead-isotipo {
@@ -348,7 +513,7 @@ const isActive = (href: string) =>
   }
 
   .masthead-toggle {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 0.75rem;
     min-height: 44px;
@@ -629,9 +794,28 @@ const isActive = (href: string) =>
     color: var(--text);
   }
 
+  @media (max-width: 1024px) {
+    .masthead-nav {
+      display: none;
+    }
+
+    .masthead-toggle {
+      display: inline-flex;
+    }
+
+    .masthead-running {
+      left: 205px;
+      right: 98px;
+    }
+  }
+
   @media (max-width: 768px) {
     .masthead-wordmark {
       font-size: 1.02rem;
+    }
+
+    .masthead-running {
+      display: none;
     }
 
     .nav-drawer-head,

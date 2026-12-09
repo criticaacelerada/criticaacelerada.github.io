@@ -112,6 +112,8 @@ const nextTarget = nextEnsayo
   publishedTime={ensayo.data.date}
   author={authorName}
   section="Expedientes"
+  runningCode={isEn ? `DOSSIER ${numero}` : `EXP ${numero}`}
+  runningTitle={ensayo.data.title}
   alternateLang={
     traduccion
       ? {

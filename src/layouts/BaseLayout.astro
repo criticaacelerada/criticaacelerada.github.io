@@ -30,6 +30,8 @@ interface Props {
   section?: string;
   ogImage?: string;
   alternateLang?: AlternateLang;
+  runningCode?: string;
+  runningTitle?: string;
 }
 
 const {
@@ -43,6 +45,8 @@ const {
   section,
   ogImage = "/images/og-default.png",
   alternateLang,
+  runningCode,
+  runningTitle,
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL("https://criticaacelerada.com");
@@ -188,7 +192,11 @@ const jsonLd =
   </head>
 
   <body>
-    <SiteMasthead currentPath={Astro.url.pathname} />
+    <SiteMasthead
+      currentPath={Astro.url.pathname}
+      runningCode={runningCode}
+      runningTitle={runningTitle}
+    />
 
     <slot />
 

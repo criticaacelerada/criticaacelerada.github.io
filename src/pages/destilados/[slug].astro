@@ -98,6 +98,8 @@ const nextTarget = nextDestilado
   publishedTime={destilado.data.pubDate}
   author={destilado.data.autor}
   section="Destilados"
+  runningCode={isEnglish ? `DISTILLATE ${numero}` : `DEST ${numero}`}
+  runningTitle={destilado.data.title}
   alternateLang={
     traduccion
       ? {
