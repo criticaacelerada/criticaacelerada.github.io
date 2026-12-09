@@ -7,7 +7,7 @@ import { nodes } from "../data/nodos";
 import { getNodeTraces } from "../lib/trazas";
 import { formatShortDate } from "../lib/editorial";
 
-const [ensayosTodos, transmisiones, destiladosTodos, alicuotasTodos] =
+const [ensayosTodos, transmisionesRaw, destiladosTodos, alicuotasTodos] =
   await Promise.all([
     getCollection("ensayos"),
     getCollection("transmisiones"),
@@ -15,16 +15,53 @@ const [ensayosTodos, transmisiones, destiladosTodos, alicuotasTodos] =
     getCollection("alicuotas"),
   ]);
 
-const ensayos = ensayosTodos.filter((entry) => entry.data.language === "es");
-const destilados = destiladosTodos.filter(
-  (entry) => entry.data.language === "es"
-);
-const alicuotas = alicuotasTodos.filter(
-  (entry) => entry.data.language === "es"
+const ensayos = ensayosTodos
+  .filter((entry) => entry.data.language === "es")
+  .sort(
+    (a, b) =>
+      b.data.expediente - a.data.expediente ||
+      b.data.date.getTime() - a.data.date.getTime()
+  );
+
+const transmisiones = [...transmisionesRaw].sort(
+  (a, b) =>
+    b.data.numero - a.data.numero ||
+    b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
 
-const publicaciones = [
-  ...ensayos.flatMap((entry) => {
+const destilados = destiladosTodos
+  .filter((entry) => entry.data.language === "es")
+  .sort(
+    (a, b) =>
+      b.data.numero - a.data.numero ||
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  );
+
+const alicuotas = alicuotasTodos
+  .filter((entry) => entry.data.language === "es")
+  .sort(
+    (a, b) =>
+      b.data.numero - a.data.numero ||
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  );
+
+type PublicacionHome = {
+  id: string;
+  serie: "expedientes" | "transmisiones" | "destilados" | "alicuotas";
+  codigo: string;
+  tipo: string;
+  esTransmision: boolean;
+  fecha: Date;
+  titulo: string;
+  descripcion: string;
+  autor: string;
+  traductor?: string;
+  hrefEs: string;
+  hrefEn: string | null;
+};
+
+const publicaciones: PublicacionHome[] = [
+  ...ensayos.map((entry) => {
     const traduccionEn = entry.data.translationKey
       ? ensayosTodos.find(
           (candidate) =>
@@ -33,41 +70,25 @@ const publicaciones = [
         )
       : undefined;
 
-    const expediente = {
-      id: entry.id,
+    return {
+      id: `exp-${entry.id}`,
+      serie: "expedientes" as const,
       codigo: `EXPEDIENTE ${String(entry.data.expediente).padStart(3, "0")}`,
-      tipo: "ARCHIVO TEXTUAL",
+      tipo: entry.data.translator ? "TRADUCCIÓN TEÓRICA" : "ARCHIVO TEXTUAL",
       esTransmision: false,
       fecha: entry.data.date,
       titulo: entry.data.title,
       descripcion: entry.data.descripcion,
       autor: entry.data.author ?? "CRÍTICA ACELERADA",
+      traductor: entry.data.translator,
       hrefEs: `/expedientes/${entry.id}`,
       hrefEn: traduccionEn ? `/expedientes/${traduccionEn.id}` : null,
     };
-
-    if (!entry.data.video) {
-      return [expediente];
-    }
-
-    const audiovisual = {
-      id: `${entry.id}-audiovisual`,
-      codigo: `ARCHIVO AUDIOVISUAL / ${String(entry.data.expediente).padStart(3, "0")}`,
-      tipo: "MATERIAL ASOCIADO",
-      esTransmision: false,
-      fecha: entry.data.video.date,
-      titulo: entry.data.video.title,
-      descripcion: "Material audiovisual asociado a este expediente.",
-      autor: entry.data.author ?? "CRÍTICA ACELERADA",
-      hrefEs: `/expedientes/${entry.id}`,
-      hrefEn: traduccionEn ? `/expedientes/${traduccionEn.id}` : null,
-    };
-
-    return [expediente, audiovisual];
   }),
 
   ...transmisiones.map((entry) => ({
-    id: entry.id,
+    id: `trans-${entry.id}`,
+    serie: "transmisiones" as const,
     codigo: `TRANSMISIÓN ${String(entry.data.numero).padStart(3, "0")}`,
     tipo: "ARCHIVO AUDIOVISUAL",
     esTransmision: true,
@@ -89,7 +110,8 @@ const publicaciones = [
       : undefined;
 
     return {
-      id: entry.id,
+      id: `dest-${entry.id}`,
+      serie: "destilados" as const,
       codigo: `DESTILADO ${String(entry.data.numero).padStart(3, "0")}`,
       tipo: "ARCHIVO DESTILADO",
       esTransmision: false,
@@ -112,7 +134,8 @@ const publicaciones = [
       : undefined;
 
     return {
-      id: entry.id,
+      id: `ae-${entry.id}`,
+      serie: "alicuotas" as const,
       codigo: `AE—${String(entry.data.numero).padStart(3, "0")}`,
       tipo: "ARCHIVO EXPERIMENTAL",
       esTransmision: false,
@@ -126,9 +149,26 @@ const publicaciones = [
   }),
 ];
 
-const masReciente = publicaciones.sort(
+const ordenadas = [...publicaciones].sort(
   (a, b) => b.fecha.getTime() - a.fecha.getTime()
-)[0];
+);
+
+const masReciente = ordenadas[0];
+
+/* Columna «En circulación»: pulso cruzado del laboratorio sin repetir la apertura */
+const ultimaPorSerie = (serie: PublicacionHome["serie"]) =>
+  ordenadas.find((item) => item.serie === serie && item.id !== masReciente?.id);
+
+const candidatosCirculacion = [
+  ultimaPorSerie("expedientes"),
+  ultimaPorSerie("transmisiones"),
+  ultimaPorSerie("destilados"),
+  ultimaPorSerie("alicuotas"),
+].filter((item): item is PublicacionHome => Boolean(item));
+
+const enCirculacion = candidatosCirculacion
+  .sort((a, b) => b.fecha.getTime() - a.fecha.getTime())
+  .slice(0, 4);
 
 const etiquetaAccionPrincipal = masReciente?.esTransmision
   ? "IR A LA TRANSMISIÓN"
@@ -159,6 +199,11 @@ const totalDestilados = new Set(
 const totalAlicuotas = new Set(
   alicuotasTodos.map((a) => a.data.translationKey ?? a.id)
 ).size;
+
+const ultimoExpediente = ensayos[0];
+const ultimaTransmision = transmisiones[0];
+const ultimoDestilado = destilados[0];
+const ultimaAlicuota = alicuotas[0];
 ---
 
 <BaseLayout
@@ -168,140 +213,151 @@ const totalAlicuotas = new Set(
 >
   <main class="home">
     <!-- =====================================================
-         HERO EDITORIAL
+         CABECERA DE PORTADA COMPACTA
     ====================================================== -->
-    <section class="home-hero">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="hero-meta">
-            <p class="eyebrow">CA-LAB · ARCHIVO ABIERTO</p>
-          </div>
+    <section class="home-masthead">
+      <div class="container home-masthead-grid">
+        <div class="home-masthead-copy">
+          <p class="eyebrow">CA-LAB · ARCHIVO ABIERTO</p>
 
-          <div class="hero-title">
-            <h1>
-              <span>Crítica</span>
-              <span>Acelerada</span>
-            </h1>
+          <h1>Crítica Acelerada</h1>
 
-            <p class="hero-subtitle">
-              Laboratorio de Economía Política y Filosofía del capitalismo
-              contemporáneo
-            </p>
+          <p class="hero-subtitle">
+            Laboratorio de Economía Política y Filosofía del capitalismo
+            contemporáneo
+          </p>
 
-            <p class="mission">
-              Impensar las categorías heredadas para comprender las
-              transformaciones tecnológicas, económicas y filosóficas del
-              presente.
-            </p>
-          </div>
+          <p class="mission">
+            Impensar las categorías heredadas para comprender las
+            transformaciones tecnológicas, económicas y filosóficas del
+            presente.
+          </p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <Image
-            src={heroVisual}
-            alt=""
-            class="hero-art"
-            widths={[440, 760]}
-            sizes="(max-width: 960px) 0px, 440px"
-            format="webp"
-            quality={86}
-            loading="eager"
-            fetchpriority="high"
-          />
-          <div class="visual-fade"></div>
+        <div class="home-masthead-aside" aria-hidden="true">
+          <div class="hero-visual">
+            <Image
+              src={heroVisual}
+              alt=""
+              class="hero-art"
+              widths={[260, 440]}
+              sizes="(max-width: 1024px) 0px, 220px"
+              format="webp"
+              quality={86}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
         </div>
       </div>
 
-      <div class="container hero-bottom">
-        <div class="hero-bottom-block">
-          <span class="hero-bottom-kicker">PUBLICACIÓN INDEPENDIENTE</span>
-          <span class="hero-bottom-detail">
-            INVESTIGACIÓN INDEPENDIENTE · ACCESO ABIERTO
-          </span>
-        </div>
-
-        <div class="hero-bottom-block hero-bottom-right">
-          <span class="hero-bottom-kicker">PRODUCCIÓN ACTIVA</span>
-          <span class="hero-bottom-detail">
+      <div class="container hero-ledger">
+        <span class="hero-ledger-item">
+          <strong class="hero-ledger-kicker">ARCHIVO ACTIVO</strong>
+          <span>
             {String(totalExpedientes).padStart(2, "0")} EXPEDIENTES ·{" "}
             {String(transmisiones.length).padStart(2, "0")} TRANSMISIONES ·{" "}
             {String(totalDestilados).padStart(2, "0")} DESTILADOS ·{" "}
             {String(totalAlicuotas).padStart(2, "0")} ALÍCUOTAS
           </span>
-        </div>
+        </span>
+        <span class="hero-ledger-meta">
+          {String(nodes.length).padStart(2, "0")} NODOS · CIUDAD DE MÉXICO
+        </span>
       </div>
     </section>
 
     <!-- =====================================================
-         REGISTRO MÁS RECIENTE (LEAD STORY)
+         MESA DE EDICIÓN (APERTURA ASIMÉTRICA 65% / 35%)
     ====================================================== -->
     {
       masReciente && (
-        <section class="latest-section">
-          <div class="container latest-inner">
-            <aside class="section-aside-col">
-              <span class="aside-code">CA / REGISTRO</span>
-              <span class="aside-index">PUBLICACIÓN MÁS RECIENTE</span>
-              <div class="aside-rule" aria-hidden="true" />
-              <time
-                class="aside-date"
-                datetime={masReciente.fecha.toISOString().slice(0, 10)}
-              >
-                {formatShortDate(masReciente.fecha)}
-              </time>
-            </aside>
+        <section class="desk-section" aria-label="Mesa de edición">
+          <div class="container desk-grid">
+            <article class="desk-lead">
+              <div class="desk-lead-bar">
+                <span class="desk-kicker">APERTURA · {masReciente.codigo}</span>
+                <time
+                  class="desk-date"
+                  datetime={masReciente.fecha.toISOString().slice(0, 10)}
+                >
+                  {formatShortDate(masReciente.fecha)}
+                </time>
+              </div>
 
-            <article class="latest-entry">
-              <div class="latest-meta">
-                <span class="latest-code">{masReciente.codigo}</span>
+              <div class="desk-lead-meta">
                 <span>{masReciente.tipo}</span>
-                <span class="latest-author">{masReciente.autor}</span>
+                <span class="desk-sep" aria-hidden="true">·</span>
+                <span class="desk-author">{masReciente.autor}</span>
+                {masReciente.traductor && (
+                  <>
+                    <span class="desk-sep" aria-hidden="true">·</span>
+                    <span>TRAD. {masReciente.traductor}</span>
+                  </>
+                )}
               </div>
 
               <h2>
                 <a href={masReciente.hrefEs}>{masReciente.titulo}</a>
               </h2>
 
-              <p class="latest-description">{masReciente.descripcion}</p>
+              <p class="desk-description">{masReciente.descripcion}</p>
 
-              <div class="latest-footer">
-                <div
-                  class="latest-languages"
-                  aria-label={
-                    masReciente.esTransmision
-                      ? "Acceso a la transmisión"
-                      : "Idiomas disponibles"
-                  }
+              <div class="desk-actions">
+                <a
+                  class="latest-read"
+                  href={masReciente.hrefEs}
+                  aria-label={ariaAccionPrincipal}
                 >
+                  <span>{etiquetaAccionPrincipal}</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+
+                {masReciente.hrefEn && (
                   <a
-                    class="latest-read"
-                    href={masReciente.hrefEs}
-                    aria-label={ariaAccionPrincipal}
+                    class="latest-read is-secondary"
+                    href={masReciente.hrefEn}
+                    aria-label={`Read ${masReciente.titulo} in English`}
                   >
-                    <span>{etiquetaAccionPrincipal}</span>
+                    <span>READ IN ENGLISH</span>
                     <span class="arrow" aria-hidden="true">→</span>
                   </a>
-
-                  {masReciente.hrefEn && (
-                    <a
-                      class="latest-read is-secondary"
-                      href={masReciente.hrefEn}
-                      aria-label={`Read ${masReciente.titulo} in English`}
-                    >
-                      <span>READ IN ENGLISH</span>
-                      <span class="arrow" aria-hidden="true">→</span>
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
             </article>
+
+            <aside class="desk-rail" aria-label="En circulación">
+              <div class="desk-rail-head">
+                <span class="desk-rail-label">EN CIRCULACIÓN</span>
+                <span class="desk-rail-count">
+                  {String(enCirculacion.length).padStart(2, "0")} SERIES
+                </span>
+              </div>
+
+              <ul class="desk-rail-list">
+                {enCirculacion.map((item) => (
+                  <li class="desk-rail-item">
+                    <a href={item.hrefEs} class="desk-rail-link">
+                      <div class="desk-rail-meta">
+                        <span class="desk-rail-code">{item.codigo}</span>
+                        <time datetime={item.fecha.toISOString().slice(0, 10)}>
+                          {formatShortDate(item.fecha)}
+                        </time>
+                      </div>
+                      <h3>{item.titulo}</h3>
+                      <p class="desk-rail-author">{item.autor}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
       )
     }
 
     <!-- =====================================================
-         MANIFIESTO
+         MANIFIESTO (CORTE RESPIRATORIO)
     ====================================================== -->
     <section class="manifest-section">
       <div class="container manifest-inner">
@@ -322,7 +378,7 @@ const totalAlicuotas = new Set(
     </section>
 
     <!-- =====================================================
-         ARCHIVOS
+         ARCHIVOS (CON ÚLTIMA ENTREGA CLICABLE)
     ====================================================== -->
     <section class="archive-section" id="archivos">
       <div class="container">
@@ -335,7 +391,7 @@ const totalAlicuotas = new Set(
         </header>
 
         <div class="portal-list">
-          <a href="/expedientes" class="portal-row">
+          <article class="portal-row">
             <div class="portal-number">01</div>
             <div class="portal-main">
               <div class="portal-meta">
@@ -343,19 +399,36 @@ const totalAlicuotas = new Set(
                 <span>ARCHIVO TEXTUAL</span>
                 <span>{String(totalExpedientes).padStart(2, "0")} DOCUMENTOS</span>
               </div>
-              <h3>Expedientes</h3>
+              <h3>
+                <a href="/expedientes">Expedientes</a>
+              </h3>
               <p>
                 Ensayos, investigaciones y traducciones críticas para analizar
                 las transformaciones del capitalismo contemporáneo.
               </p>
+              {
+                ultimoExpediente && (
+                  <a
+                    class="portal-latest"
+                    href={`/expedientes/${ultimoExpediente.id}`}
+                  >
+                    <span class="portal-latest-tag">
+                      EXP {String(ultimoExpediente.data.expediente).padStart(3, "0")}
+                    </span>
+                    <span class="portal-latest-title">
+                      {ultimoExpediente.data.title}
+                    </span>
+                  </a>
+                )
+              }
             </div>
-            <div class="portal-action">
+            <a href="/expedientes" class="portal-action">
               <span>ENTRAR</span>
               <span class="portal-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+            </a>
+          </article>
 
-          <a href="/transmisiones" class="portal-row">
+          <article class="portal-row">
             <div class="portal-number">02</div>
             <div class="portal-main">
               <div class="portal-meta">
@@ -365,19 +438,36 @@ const totalAlicuotas = new Set(
                   {String(transmisiones.length).padStart(2, "0")} REGISTROS
                 </span>
               </div>
-              <h3>Transmisiones</h3>
+              <h3>
+                <a href="/transmisiones">Transmisiones</a>
+              </h3>
               <p>
                 Videos, monólogos, conversaciones y registros audiovisuales
                 producidos por el laboratorio.
               </p>
+              {
+                ultimaTransmision && (
+                  <a
+                    class="portal-latest"
+                    href={`/transmisiones/${ultimaTransmision.id}`}
+                  >
+                    <span class="portal-latest-tag">
+                      TRANS {String(ultimaTransmision.data.numero).padStart(3, "0")}
+                    </span>
+                    <span class="portal-latest-title">
+                      {ultimaTransmision.data.title}
+                    </span>
+                  </a>
+                )
+              }
             </div>
-            <div class="portal-action">
+            <a href="/transmisiones" class="portal-action">
               <span>ACCEDER</span>
               <span class="portal-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+            </a>
+          </article>
 
-          <a href="/destilados" class="portal-row">
+          <article class="portal-row">
             <div class="portal-number">03</div>
             <div class="portal-main">
               <div class="portal-meta">
@@ -385,19 +475,36 @@ const totalAlicuotas = new Set(
                 <span>ARCHIVO DESTILADO</span>
                 <span>{String(totalDestilados).padStart(2, "0")} SÍNTESIS</span>
               </div>
-              <h3>Destilados</h3>
+              <h3>
+                <a href="/destilados">Destilados</a>
+              </h3>
               <p>
                 Síntesis críticas de libros, artículos y textos fundamentales
                 para el análisis del capitalismo contemporáneo.
               </p>
+              {
+                ultimoDestilado && (
+                  <a
+                    class="portal-latest"
+                    href={`/destilados/${ultimoDestilado.id}`}
+                  >
+                    <span class="portal-latest-tag">
+                      DEST {String(ultimoDestilado.data.numero).padStart(3, "0")}
+                    </span>
+                    <span class="portal-latest-title">
+                      {ultimoDestilado.data.title}
+                    </span>
+                  </a>
+                )
+              }
             </div>
-            <div class="portal-action">
+            <a href="/destilados" class="portal-action">
               <span>EXPLORAR</span>
               <span class="portal-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+            </a>
+          </article>
 
-          <a href="/alicuotas" class="portal-row">
+          <article class="portal-row">
             <div class="portal-number">04</div>
             <div class="portal-main">
               <div class="portal-meta">
@@ -405,17 +512,34 @@ const totalAlicuotas = new Set(
                 <span>ARCHIVO EXPERIMENTAL</span>
                 <span>{String(totalAlicuotas).padStart(2, "0")} MUESTRAS</span>
               </div>
-              <h3>Alícuotas Experimentales</h3>
+              <h3>
+                <a href="/alicuotas">Alícuotas Experimentales</a>
+              </h3>
               <p>
                 Fragmentos, intervenciones y muestras textuales donde el
                 lenguaje funciona como materia de experimentación crítica.
               </p>
+              {
+                ultimaAlicuota && (
+                  <a
+                    class="portal-latest"
+                    href={`/alicuotas/${ultimaAlicuota.id}`}
+                  >
+                    <span class="portal-latest-tag">
+                      AE—{String(ultimaAlicuota.data.numero).padStart(3, "0")}
+                    </span>
+                    <span class="portal-latest-title">
+                      {ultimaAlicuota.data.title}
+                    </span>
+                  </a>
+                )
+              }
             </div>
-            <div class="portal-action">
+            <a href="/alicuotas" class="portal-action">
               <span>EXTRAER</span>
               <span class="portal-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -498,132 +622,80 @@ const totalAlicuotas = new Set(
   }
 
   /* ============================================================
-     HERO EDITORIAL
+     1. CABECERA DE PORTADA COMPACTA
   ============================================================ */
 
-  .home-hero {
-    padding: 2.75rem 0 0;
+  .home-masthead {
+    padding: 2.25rem 0 0;
     border-bottom: 1px solid var(--border);
   }
 
-  .hero-layout {
-    position: relative;
+  .home-masthead-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-    gap: 2.75rem;
-    align-items: center;
-    padding-bottom: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 2.5rem;
+    align-items: end;
+    padding-bottom: 2rem;
   }
 
-  .hero-meta {
-    margin-bottom: 1.35rem;
-  }
-
-  .hero-title h1 {
-    margin: 0;
+  .home-masthead-copy h1 {
+    margin: 0.65rem 0 0;
     font-family: var(--font-serif);
-    font-size: clamp(3.35rem, 7.2vw, 6.25rem);
+    font-size: clamp(2.85rem, 6vw, 4.9rem);
     font-weight: 600;
-    line-height: 0.94;
+    line-height: 0.96;
     letter-spacing: -0.035em;
     color: var(--text);
   }
 
-  .hero-title h1 span {
-    display: block;
-  }
-
   .hero-subtitle {
-    max-width: 46ch;
-    margin: 1.4rem 0 0;
+    max-width: 56ch;
+    margin: 0.95rem 0 0;
     font-family: var(--font-serif);
-    font-size: clamp(1.12rem, 1.9vw, 1.4rem);
+    font-size: clamp(1.1rem, 1.75vw, 1.32rem);
     font-style: italic;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.4;
     color: var(--text-body);
   }
 
-  .hero-title .mission {
-    margin-top: 1.15rem;
-    font-size: 1.02rem;
-    line-height: 1.7;
+  .home-masthead-copy .mission {
+    margin-top: 0.85rem;
+    max-width: 64ch;
+    font-size: 0.96rem;
+    line-height: 1.65;
     color: var(--muted);
   }
 
-  .hero-visual {
-    position: relative;
-    aspect-ratio: 1;
-    max-width: 440px;
-    width: 100%;
-    justify-self: end;
-    border: 0;
-    background: transparent;
+  .home-masthead-aside {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     pointer-events: none;
+  }
+
+  .hero-visual {
+    width: 196px;
+    aspect-ratio: 1;
   }
 
   .hero-art {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    opacity: 0.9;
+    opacity: 0.82;
     mix-blend-mode: lighten;
     filter: contrast(1.08) brightness(0.86);
-    -webkit-mask-image: radial-gradient(
-      ellipse at center,
-      #000000 32%,
-      rgba(0, 0, 0, 0.85) 54%,
-      rgba(0, 0, 0, 0.32) 74%,
-      transparent 95%
-    );
-    mask-image: radial-gradient(
-      ellipse at center,
-      #000000 32%,
-      rgba(0, 0, 0, 0.85) 54%,
-      rgba(0, 0, 0, 0.32) 74%,
-      transparent 95%
-    );
   }
 
-  .visual-fade {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      transparent 58%,
-      rgba(0, 0, 0, 0.72) 80%,
-      #000000 96%
-    );
-  }
-
-  .hero-bottom {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2.5rem;
-    padding: 1.1rem 0;
-    border-top: 1px solid var(--border);
-  }
-
-  .hero-bottom-block {
+  .hero-ledger {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .hero-bottom-right {
-    text-align: right;
-  }
-
-  .hero-bottom-kicker {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--accent-text);
-  }
-
-  .hero-bottom-detail {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
@@ -631,126 +703,120 @@ const totalAlicuotas = new Set(
     font-variant-numeric: tabular-nums;
   }
 
-  /* ============================================================
-     COLUMNA LATERAL DE SECCIÓN
-  ============================================================ */
-
-  .section-aside-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding-top: 0.25rem;
-  }
-
-  .aside-code {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    color: var(--accent-text);
-  }
-
-  .aside-index,
-  .aside-date {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-    color: var(--meta);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .aside-rule {
-    width: 38px;
-    height: 2px;
-    margin: 0.35rem 0;
-    background: var(--accent);
-  }
-
-  /* ============================================================
-     PUBLICACIÓN MÁS RECIENTE
-  ============================================================ */
-
-  .latest-section {
-    padding: 3.5rem 0 4.25rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .latest-inner {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 3.5rem;
-    align-items: start;
-  }
-
-  .latest-entry {
-    padding-top: 1.5rem;
-    border-top: 2px solid var(--accent);
-  }
-
-  .latest-meta {
+  .hero-ledger-item {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-    color: var(--meta);
+    gap: 0.4rem 1rem;
   }
 
-  .latest-code {
+  .hero-ledger-kicker {
+    color: var(--accent-text);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  /* ============================================================
+     2. MESA DE EDICIÓN ASIMÉTRICA (65% / 35%)
+  ============================================================ */
+
+  .desk-section {
+    padding: 3rem 0 3.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: 0 3rem;
+    align-items: start;
+  }
+
+  .desk-lead {
+    padding-top: 1.35rem;
+    border-top: 2px solid var(--accent);
+  }
+
+  .desk-lead-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.15rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .desk-kicker {
     color: var(--accent-text);
     font-weight: 500;
   }
 
-  .latest-author {
-    margin-left: auto;
-    color: var(--muted);
-    text-transform: uppercase;
+  .desk-date {
+    color: var(--meta);
   }
 
-  .latest-entry h2 {
+  .desk-lead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--meta);
+  }
+
+  .desk-author {
+    color: var(--text-body);
+  }
+
+  .desk-sep {
+    color: var(--border-strong);
+  }
+
+  .desk-lead h2 {
     margin: 0;
-    max-width: 24ch;
+    max-width: 22ch;
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4.2vw, 3.35rem);
+    font-size: clamp(2.15rem, 4.4vw, 3.6rem);
     font-weight: 600;
-    line-height: 1.08;
+    line-height: 1.05;
     letter-spacing: -0.025em;
     color: var(--text);
     text-wrap: balance;
   }
 
-  .latest-entry h2 a {
+  .desk-lead h2 a {
     transition: color 0.2s ease;
   }
 
-  .latest-entry h2 a:hover {
+  .desk-lead h2 a:hover {
     color: var(--accent-text);
   }
 
-  .latest-description {
-    max-width: 62ch;
+  .desk-description {
+    max-width: 58ch;
     margin: 1.25rem 0 0;
     font-family: var(--font-sans);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.06rem;
+    line-height: 1.68;
     color: var(--muted);
   }
 
-  .latest-footer {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .latest-languages {
+  .desk-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1.25rem;
+    gap: 0.85rem 1rem;
+    margin-top: 2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .latest-read {
@@ -776,6 +842,7 @@ const totalAlicuotas = new Set(
     background: transparent;
     border: 1px solid var(--border-strong);
     color: var(--text);
+    font-weight: 500;
   }
 
   .latest-read.is-secondary:hover {
@@ -791,12 +858,137 @@ const totalAlicuotas = new Set(
     transform: translateX(4px);
   }
 
+  /* Columna derecha: En circulación */
+
+  .desk-rail {
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .desk-rail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0 0.85rem;
+    border-bottom: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+  }
+
+  .desk-rail-label {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .desk-rail-count {
+    color: var(--meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .desk-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .desk-rail-item {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .desk-rail-item:last-child {
+    border-bottom: 0;
+  }
+
+  .desk-rail-link {
+    display: block;
+    padding: 1.05rem 0;
+    transition: padding-left 0.18s ease;
+  }
+
+  .desk-rail-link:hover {
+    padding-left: 0.4rem;
+  }
+
+  .desk-rail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .desk-rail-code {
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .desk-rail-link h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.24;
+    color: var(--text);
+    transition: color 0.18s ease;
+  }
+
+  .desk-rail-link:hover h3 {
+    color: var(--accent-text);
+  }
+
+  .desk-rail-author {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--meta);
+  }
+
   /* ============================================================
-     MANIFIESTO
+     3. MANIFIESTO (CORTE RESPIRATORIO)
   ============================================================ */
 
+  .section-aside-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+  }
+
+  .aside-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--accent-text);
+  }
+
+  .aside-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    color: var(--meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aside-rule {
+    width: 36px;
+    height: 2px;
+    margin: 0.35rem 0;
+    background: var(--accent);
+  }
+
   .manifest-section {
-    padding: 4.5rem 0;
+    padding: 3.5rem 0;
     border-bottom: 1px solid var(--border);
     background: var(--surface);
   }
@@ -809,13 +1001,13 @@ const totalAlicuotas = new Set(
   }
 
   .manifest-content {
-    max-width: 56ch;
+    max-width: 54ch;
   }
 
   .manifest-intro {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.45rem;
     font-family: var(--font-serif);
-    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
     font-style: italic;
     font-weight: 400;
     line-height: 1.3;
@@ -825,7 +1017,7 @@ const totalAlicuotas = new Set(
   .manifest-text {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+    font-size: clamp(1.85rem, 3.6vw, 2.9rem);
     font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.025em;
@@ -833,7 +1025,7 @@ const totalAlicuotas = new Set(
   }
 
   /* ============================================================
-     CABECERAS DE SECCIÓN
+     4. CABECERAS DE SECCIÓN Y ARCHIVOS
   ============================================================ */
 
   .section-header {
@@ -849,7 +1041,7 @@ const totalAlicuotas = new Set(
   .section-header h2 {
     margin: 0.5rem 0 0;
     font-family: var(--font-serif);
-    font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.025em;
@@ -865,19 +1057,15 @@ const totalAlicuotas = new Set(
     font-variant-numeric: tabular-nums;
   }
 
-  /* ============================================================
-     ARCHIVOS (PORTALES)
-  ============================================================ */
-
   .archive-section {
-    padding: 5rem 0;
+    padding: 4.5rem 0;
     border-bottom: 1px solid var(--border);
   }
 
   .portal-row {
     display: grid;
     grid-template-columns: 90px minmax(0, 1fr) 150px;
-    align-items: center;
+    align-items: start;
     gap: 2rem;
     padding: 2rem 0;
     border-bottom: 1px solid var(--border);
@@ -890,8 +1078,9 @@ const totalAlicuotas = new Set(
   }
 
   .portal-number {
+    padding-top: 0.15rem;
     font-family: var(--font-mono);
-    font-size: 2rem;
+    font-size: 1.85rem;
     font-weight: 400;
     line-height: 1;
     color: var(--meta);
@@ -907,7 +1096,7 @@ const totalAlicuotas = new Set(
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.5rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
@@ -929,23 +1118,69 @@ const totalAlicuotas = new Set(
     color: var(--text);
   }
 
+  .portal-main h3 a {
+    transition: color 0.2s ease;
+  }
+
+  .portal-main h3 a:hover {
+    color: var(--accent-text);
+  }
+
   .portal-main p {
     max-width: 58ch;
-    margin: 0.65rem 0 0;
-    font-size: 0.98rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.96rem;
     line-height: 1.65;
     color: var(--muted);
   }
 
+  .portal-latest {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    max-width: 60ch;
+    transition: color 0.2s ease;
+  }
+
+  .portal-latest-tag {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    color: var(--meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .portal-latest-title {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--text-body);
+    transition: color 0.2s ease;
+  }
+
+  .portal-latest:hover .portal-latest-tag,
+  .portal-latest:hover .portal-latest-title {
+    color: var(--accent-text);
+  }
+
   .portal-action {
     justify-self: end;
+    align-self: center;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    min-height: 44px;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.14em;
     color: var(--muted);
+    transition: color 0.2s ease;
   }
 
   .portal-arrow {
@@ -954,20 +1189,22 @@ const totalAlicuotas = new Set(
     transition: transform 0.2s ease;
   }
 
+  .portal-action:hover,
   .portal-row:hover .portal-action {
     color: var(--text);
   }
 
+  .portal-action:hover .portal-arrow,
   .portal-row:hover .portal-arrow {
     transform: translateX(5px);
   }
 
   /* ============================================================
-     MICELIO
+     5. MICELIO
   ============================================================ */
 
   .mycelium-section {
-    padding: 5rem 0 3rem;
+    padding: 4.5rem 0 2.5rem;
   }
 
   .mycelium-intro {
@@ -994,7 +1231,7 @@ const totalAlicuotas = new Set(
   .node-card {
     display: flex;
     flex-direction: column;
-    min-height: 300px;
+    min-height: 290px;
     padding: 2rem;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1010,12 +1247,12 @@ const totalAlicuotas = new Set(
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.65rem;
   }
 
   .node-number {
     font-family: var(--font-mono);
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     color: var(--meta);
     font-variant-numeric: tabular-nums;
     transition: color 0.2s ease;
@@ -1111,71 +1348,73 @@ const totalAlicuotas = new Set(
   }
 
   /* ============================================================
-     RESPONSIVE
+     RESPONSIVE (1024px y 768px)
   ============================================================ */
 
   @media (max-width: 1024px) {
-    .hero-layout {
+    .home-masthead-grid {
       grid-template-columns: 1fr;
     }
 
-    .hero-visual {
+    .home-masthead-aside {
       display: none;
     }
 
-    .latest-inner,
+    .desk-grid {
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    .desk-rail {
+      padding-left: 0;
+      padding-top: 2rem;
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+
     .manifest-inner,
     .mycelium-intro {
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .portal-row {
-      grid-template-columns: 64px minmax(0, 1fr) 110px;
+      grid-template-columns: 64px minmax(0, 1fr) 115px;
       gap: 1.25rem;
     }
   }
 
   @media (max-width: 768px) {
-    .home-hero {
-      padding-top: 2.25rem;
+    .home-masthead {
+      padding-top: 1.75rem;
     }
 
-    .hero-layout {
-      padding-bottom: 2.5rem;
+    .home-masthead-grid {
+      padding-bottom: 1.5rem;
     }
 
-    .hero-title h1 {
-      font-size: clamp(2.65rem, 12vw, 3.85rem);
+    .home-masthead-copy h1 {
+      font-size: clamp(2.45rem, 11vw, 3.5rem);
       line-height: 0.98;
     }
 
     .hero-subtitle {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
     }
 
-    .hero-title .mission {
-      font-size: 0.98rem;
-    }
-
-    .hero-bottom {
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-
-    .hero-bottom-right {
-      text-align: left;
-    }
-
-    .latest-section,
+    .desk-section,
     .manifest-section,
     .archive-section,
     .mycelium-section {
-      padding: 3.25rem 0;
+      padding: 2.75rem 0;
     }
 
-    .latest-author {
-      margin-left: 0;
+    .desk-lead h2 {
+      font-size: clamp(1.85rem, 8.5vw, 2.6rem);
+    }
+
+    .desk-description {
+      font-size: 0.98rem;
     }
 
     .section-header {
@@ -1202,7 +1441,7 @@ const totalAlicuotas = new Set(
 
     .portal-action {
       justify-self: start;
-      margin-top: 0.35rem;
+      margin-top: 0.25rem;
     }
 
     .node-grid {
