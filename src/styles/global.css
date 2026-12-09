@@ -67,6 +67,18 @@ img {
   margin-inline: auto;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ============================================================
    TIPOGRAFÍA Y ETIQUETAS COMPARTIDAS
 ============================================================ */
@@ -611,7 +623,7 @@ img {
   gap: 1rem 2rem;
   padding-bottom: 1.15rem;
   margin-bottom: 2rem;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .case-status,
@@ -714,14 +726,14 @@ img {
   text-transform: uppercase;
 }
 
-/* ---------- Cuerpo con sidebar + columna editorial 66ch ---------- */
+/* ---------- Cuerpo con sidebar + columna editorial calibrada ---------- */
 
 .case-layout,
 .broadcast-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, var(--measure));
-  justify-content: space-between;
-  gap: 4rem;
+  grid-template-columns: 240px minmax(0, var(--measure));
+  justify-content: start;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
   align-items: start;
   padding-top: 3rem;
 }
@@ -730,7 +742,12 @@ img {
 .broadcast-sidebar {
   position: sticky;
   top: 5.25rem;
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
   padding-top: 0.2rem;
+  padding-right: 0.35rem;
 }
 
 .case-sidebar-block,
@@ -829,6 +846,7 @@ img {
 .broadcast-content {
   min-width: 0;
   max-width: var(--measure);
+  font-optical-sizing: auto;
 }
 
 .case-content > :first-child,
@@ -852,9 +870,9 @@ img {
 .case-content h2,
 .broadcast-content h2 {
   scroll-margin-top: 5.5rem;
-  margin: 3rem 0 1.15rem;
+  margin: 3.25rem 0 1.1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.015em;
@@ -864,11 +882,11 @@ img {
 .case-content h3,
 .broadcast-content h3 {
   scroll-margin-top: 5.5rem;
-  margin: 2.35rem 0 0.9rem;
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
+  margin: 2.4rem 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.4rem);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--text);
 }
@@ -878,19 +896,19 @@ img {
   scroll-margin-top: 5.5rem;
   margin: 1.75rem 0 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-text);
 }
 
 .case-content p,
 .broadcast-content p {
-  margin: 0 0 1.45rem;
+  margin: 0 0 1.35rem;
   color: var(--text-body);
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: var(--text-reading);
   line-height: 1.78;
   text-align: left;
   hyphens: none;
@@ -911,10 +929,16 @@ img {
 .broadcast-content a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: rgba(255, 47, 109, 0.55);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.case-content a:visited,
+.broadcast-content a:visited {
+  text-decoration-color: rgba(255, 255, 255, 0.35);
 }
 
 .case-content a:hover,
@@ -925,18 +949,23 @@ img {
 
 .case-content blockquote,
 .broadcast-content blockquote {
-  margin: 2.25rem 0;
-  padding: 0.35rem 0 0.35rem 1.5rem;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.4rem;
+  border-left: 2px solid var(--border-strong);
+  color: #cfcfcf;
 }
 
 .case-content blockquote p,
 .broadcast-content blockquote p {
-  color: var(--muted);
-  font-style: italic;
-  font-size: 1.08rem;
+  color: #cfcfcf;
+  font-style: normal;
+  font-size: 1.04rem;
   line-height: 1.72;
+}
+
+.case-content blockquote em,
+.broadcast-content blockquote em {
+  font-style: italic;
 }
 
 .case-content blockquote p:last-child,
@@ -998,7 +1027,7 @@ img {
 .broadcast-content figcaption {
   margin-top: 0.75rem;
   padding-left: 0.75rem;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--border-strong);
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 0.84rem;
@@ -1007,8 +1036,27 @@ img {
 }
 
 .case-content figcaption strong {
-  color: var(--accent-text);
+  color: var(--text);
   font-weight: 600;
+}
+
+.case-content p:has(> img:only-child) {
+  margin-bottom: 0.65rem;
+}
+
+.case-content p:has(> img:only-child) > img {
+  margin-bottom: 0;
+}
+
+.case-content p:has(> img:only-child) + p:has(> em:only-child) {
+  margin-top: 0;
+  margin-bottom: 2.25rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border-strong);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.55;
 }
 
 .case-content code,
@@ -1055,13 +1103,23 @@ img {
   vertical-align: top;
 }
 
+.case-content td {
+  font-variant-numeric: tabular-nums;
+}
+
 .case-content th {
   color: var(--text);
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--border-strong);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.case-content th .katex {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.05em;
 }
 
 .case-content .katex-display {
@@ -1072,9 +1130,20 @@ img {
 }
 
 .case-content sup {
+  scroll-margin-top: 5.5rem;
   font-family: var(--font-mono);
   font-size: 0.72em;
   color: var(--accent-text);
+}
+
+.case-content sup a {
+  scroll-margin-top: 5.5rem;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.case-content sup a:hover {
+  text-decoration: underline;
 }
 
 .case-content .footnotes {
@@ -1084,12 +1153,53 @@ img {
   font-size: 0.92rem;
 }
 
+.case-content .footnotes::before {
+  content: "NOTAS";
+  display: block;
+  margin-bottom: 1.1rem;
+  color: var(--meta);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[lang="en"] .case-content .footnotes::before {
+  content: "NOTES";
+}
+
+.case-content .footnotes ol {
+  margin-top: 0;
+}
+
+.case-content .footnotes li {
+  scroll-margin-top: 5.5rem;
+}
+
 .case-content .footnotes p,
 .case-content .footnotes li {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--muted);
+}
+
+.case-content .footnotes a[data-footnote-backref] {
+  margin-left: 0.25rem;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  text-decoration: none;
+}
+
+.case-content .footnotes a[data-footnote-backref]:hover {
+  color: var(--text);
+}
+
+/* Acciones al pie de lectura en móvil (cita + regreso al archivo) */
+
+.case-mobile-actions {
+  display: none;
 }
 
 /* Video embebido en Transmisiones */
@@ -1178,7 +1288,7 @@ img {
 
   .case-layout,
   .broadcast-layout {
-    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 2.5rem;
   }
 }
@@ -1217,58 +1327,35 @@ img {
     padding-top: 1.5rem;
   }
 
-  .case-sidebar {
-    position: static;
+  .case-sidebar,
+  .broadcast-sidebar {
+    display: none;
+  }
+
+  .case-mobile-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
   }
 
-  .case-sidebar-meta {
-    display: none;
-  }
-
-  .case-sidebar .copy-citation {
+  .case-mobile-actions .copy-citation {
     margin-top: 0;
-  }
-
-  .broadcast-sidebar {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .case-sidebar-block,
-  .broadcast-sidebar-block {
-    margin: 0;
-    padding: 0;
-    border-bottom: 0;
-  }
-
-  .case-sidebar-line,
-  .broadcast-signal {
-    display: none;
-  }
-
-  .broadcast-back-link {
-    grid-column: 1 / -1;
   }
 
   .case-content p,
   .broadcast-content p {
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     line-height: 1.75;
   }
 
   .case-pagination {
     grid-template-columns: 1fr;
+    margin-top: 2rem;
   }
 
   .case-page-link.is-next {

@@ -190,20 +190,6 @@ const nextTarget = nextDestilado
                 {isEnglish ? `DISTILLATE ${numero}` : `DESTILADO ${numero}`}
               </strong>
             </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {isEnglish ? "DATE" : "FECHA"}
-              </span>
-              <strong>{formattedDate}</strong>
-            </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {isEnglish ? "FORMAT" : "FORMATO"}
-              </span>
-              <strong>{isEnglish ? "SYNTHESIS" : "SÍNTESIS"}</strong>
-            </div>
           </div>
 
           <TableOfContents headings={headings} lang={lang} variant="sidebar" />
@@ -221,6 +207,13 @@ const nextTarget = nextDestilado
           <TableOfContents headings={headings} lang={lang} variant="mobile" />
 
           <Content />
+
+          <div class="case-mobile-actions">
+            <CopyCitation citation={citation} lang={lang} />
+            <a class="case-back-link" href="/destilados">
+              {isEnglish ? "← Back to archive" : "← Volver al archivo"}
+            </a>
+          </div>
 
           <ArticlePagination
             prev={prevTarget}

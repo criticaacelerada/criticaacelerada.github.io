@@ -198,25 +198,11 @@ const nextTarget = nextAlicuota
 
             <div class="case-sidebar-block">
               <span class="case-sidebar-label">
-                {isEn ? "DATE" : "FECHA"}
-              </span>
-              <strong>{formattedDate}</strong>
-            </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
                 {isEn ? "FORMAT" : "FORMATO"}
               </span>
               <strong>
                 {alicuota.data.tipo?.toUpperCase() ?? "MUESTRA EXPERIMENTAL"}
               </strong>
-            </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {isEn ? "LANGUAGE" : "IDIOMA"}
-              </span>
-              <strong>{lang.toUpperCase()}</strong>
             </div>
           </div>
 
@@ -235,6 +221,13 @@ const nextTarget = nextAlicuota
           <TableOfContents headings={headings} lang={lang} variant="mobile" />
 
           <Content />
+
+          <div class="case-mobile-actions">
+            <CopyCitation citation={citation} lang={lang} />
+            <a class="case-back-link" href="/alicuotas">
+              {isEn ? "← Back to archive" : "← Volver al archivo"}
+            </a>
+          </div>
 
           <ArticlePagination
             prev={prevTarget}

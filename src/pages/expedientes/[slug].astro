@@ -269,54 +269,6 @@ const nextTarget = nextEnsayo
               </strong>
             </div>
 
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {isEn ? "DATE" : "FECHA"}
-              </span>
-              <strong>{formattedDate}</strong>
-            </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {isEn ? "FORMAT" : "FORMATO"}
-              </span>
-              <strong>
-                {
-                  esTraduccion
-                    ? isEn
-                      ? "THEORETICAL TRANSLATION"
-                      : "TRADUCCIÓN TEÓRICA"
-                    : isEn
-                      ? "ESSAY"
-                      : "ENSAYO"
-                }
-              </strong>
-            </div>
-
-            <div class="case-sidebar-block">
-              <span class="case-sidebar-label">
-                {esTraduccion
-                  ? isEn
-                    ? "ORIGINAL AUTHOR"
-                    : "AUTORÍA ORIGINAL"
-                  : isEn
-                    ? "AUTHOR"
-                    : "AUTORÍA"}
-              </span>
-              <strong>
-                {authorNode ? (
-                  <a
-                    class="sidebar-node-link"
-                    href={`/nodos/${authorNode.slug}`}
-                  >
-                    {authorName}
-                  </a>
-                ) : (
-                  authorName
-                )}
-              </strong>
-            </div>
-
             {
               esTraduccion && ensayo.data.translator && (
                 <div class="case-sidebar-block">
@@ -356,19 +308,12 @@ const nextTarget = nextEnsayo
 
           <Content />
 
-          {
-            ensayo.data.video && (
-              <ArchivoAudiovisual
-                youtubeId={ensayo.data.video.youtubeId}
-                title={ensayo.data.video.title}
-                context={ensayo.data.video.context}
-                label={ensayo.data.video.label}
-                expediente={ensayo.data.expediente}
-                language={lang}
-                author={videoAuthor}
-              />
-            )
-          }
+          <div class="case-mobile-actions">
+            <CopyCitation citation={citation} lang={lang} />
+            <a class="case-back-link" href="/expedientes">
+              {isEn ? "← Back to archive" : "← Volver al archivo"}
+            </a>
+          </div>
 
           <ArticlePagination
             prev={prevTarget}
@@ -378,6 +323,20 @@ const nextTarget = nextEnsayo
           />
         </article>
       </div>
+
+      {
+        ensayo.data.video && (
+          <ArchivoAudiovisual
+            youtubeId={ensayo.data.video.youtubeId}
+            title={ensayo.data.video.title}
+            context={ensayo.data.video.context}
+            label={ensayo.data.video.label}
+            expediente={ensayo.data.expediente}
+            language={lang}
+            author={videoAuthor}
+          />
+        )
+      }
     </div>
   </main>
 </BaseLayout>

@@ -12,6 +12,7 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import SiteMasthead from "../components/SiteMasthead.astro";
 import SocialFooter from "../components/SocialFooter.astro";
+import KatexStyles from "../components/KatexStyles.astro";
 
 interface AlternateLang {
   lang: "es" | "en";
@@ -51,10 +52,6 @@ const alternateURL = alternateLang
   ? new URL(alternateLang.href, siteOrigin).toString()
   : undefined;
 const ogLocale = lang === "en" ? "en_US" : "es_MX";
-
-if (loadKatex) {
-  await import("katex/dist/katex.min.css");
-}
 
 const jsonLd =
   type === "article"
@@ -187,6 +184,7 @@ const jsonLd =
 
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {loadKatex && <KatexStyles />}
   </head>
 
   <body>
