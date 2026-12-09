@@ -175,7 +175,7 @@ const { handle, label, url } = Astro.props;
   .youtube-status {
     padding: 1.5rem 0;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     line-height: 1.6;
     letter-spacing: 0.08em;
     color: var(--meta);
@@ -279,7 +279,7 @@ const { handle, label, url } = Astro.props;
     transform: translate(3px, -3px);
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 768px) {
     .youtube-feed-head {
       align-items: flex-start;
       flex-direction: column;

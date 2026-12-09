@@ -10,11 +10,11 @@
   --surface-hover: #121212;
   --surface-elevated: #161616;
 
-  /* Tinta y contraste (WCAG AA+) */
-  --text: #f5f5f5;
-  --text-body: #e8e8e8;
+  /* Tinta y contraste (WCAG AA+, calibrado anti-halación AMOLED) */
+  --text: #efefef;
+  --text-body: #d8d8d6;
   --muted: #a3a3a3;
-  --meta: #7a7a7a;
+  --meta: #8a8a8a;
 
   /* Líneas y filetes editoriales */
   --border: rgba(255, 255, 255, 0.14);
@@ -26,17 +26,29 @@
   --accent-text: #ff2f6d;
   --accent-hover: #e01f5b;
   --accent-soft: rgba(255, 47, 109, 0.12);
+  --on-accent: #000000;
+  --selection-bg: rgba(255, 47, 109, 0.28);
 
   /* Tipografía */
   --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Piso tipográfico estricto (>= 12px) */
+  /* Escala tipográfica base (piso estricto >= 12px) */
   --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-reading: 1.125rem;
 
   /* Retícula y lectura */
   --max-width: 1180px;
-  --measure: 66ch;
+  --gutter: 2.5rem;
+  --measure: 43rem;
   --masthead-height: 62px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 2rem;
+  }
 }

@@ -12,21 +12,21 @@
   <!-- Outer identity ring -->
   <circle cx="256" cy="256" r="224"
           fill="none"
-          stroke="#F90A5B"
+          stroke="#ff2f6d"
           stroke-width="5"/>
 
   <!-- C -->
   <path d="M 258 175
            A 82 82 0 1 0 258 337"
         fill="none"
-        stroke="#F90A5B"
+        stroke="#ff2f6d"
         stroke-width="27"
         stroke-linecap="butt"/>
 
   <!-- A -->
   <path d="M 260 340 L 332 190 L 408 340"
         fill="none"
-        stroke="#F90A5B"
+        stroke="#ff2f6d"
         stroke-width="27"
         stroke-linecap="butt"
         stroke-linejoin="miter"/>
@@ -34,7 +34,7 @@
   <!-- Diagonal slash -->
   <path d="M 120 385 L 388 127"
         fill="none"
-        stroke="#F90A5B"
+        stroke="#ff2f6d"
         stroke-width="4"
         stroke-linecap="butt"/>
 </svg>

@@ -831,10 +831,10 @@ const totalAlicuotas = new Set(
     min-height: 44px;
     padding: 0.55rem 1.15rem;
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--text-xs);
+    font-weight: 600;
     letter-spacing: 0.12em;
     transition: background-color 0.2s ease, transform 0.2s ease;
   }
@@ -1054,7 +1054,7 @@ const totalAlicuotas = new Set(
   .notice-date {
     padding-top: 0.2rem;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.12em;
     color: var(--meta);
     font-variant-numeric: tabular-nums;
@@ -1265,7 +1265,7 @@ const totalAlicuotas = new Set(
      RESPONSIVE
   ============================================================ */
 
-  @media (max-width: 960px) {
+  @media (max-width: 1024px) {
     .hero-layout {
       grid-template-columns: 1fr;
     }
@@ -1296,7 +1296,7 @@ const totalAlicuotas = new Set(
     }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 768px) {
     .home-hero {
       padding-top: 2.25rem;
     }
