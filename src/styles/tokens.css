@@ -1,14 +1,15 @@
 /* ============================================================
    CRÍTICA ACELERADA — DESIGN TOKENS
-   Estética editorial AMOLED + acento original (#ff2f6d)
+   Estética editorial papel carbón (#070709) + acento (#ff2f6d)
 ============================================================ */
 
 :root {
-  /* Superficies AMOLED */
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-hover: #121212;
-  --surface-elevated: #161616;
+  /* Superficies papel carbón y planos de profundidad */
+  --bg: #070709;
+  --surface: #0f0f12;
+  --surface-hover: #16161b;
+  --surface-elevated: #1c1c22;
+  --surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
   /* Tinta y contraste (WCAG AA+, calibrado anti-halación AMOLED) */
   --text: #efefef;

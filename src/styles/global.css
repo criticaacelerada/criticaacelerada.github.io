@@ -1,6 +1,6 @@
 /* ============================================================
    CRÍTICA ACELERADA — HOJA DE ESTILOS EDITORIAL
-   Negro AMOLED (#000000) · Acento original (#ff2f6d)
+   Papel carbón (#070709) · Acento original (#ff2f6d)
    Tipografía: Newsreader + IBM Plex Sans + IBM Plex Mono
 ============================================================ */
 
@@ -33,6 +33,8 @@ html.nav-locked {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -44,6 +46,105 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Grano analógico monocromo de 35 mm (mosaico SVG 180x180 en caché) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.025;
+}
+
+/* Lectura larga más serena en rutas [slug].astro */
+body[data-page-type="article"]::after {
+  opacity: 0.015;
+}
+
+/* ============================================================
+   ATMÓSFERA DE CÁMARA OSCURA Y LUZ CENITAL CONTENIDA
+============================================================ */
+
+@keyframes darkroom-breathe {
+  0% {
+    transform: translate3d(-1.5%, 0%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 2.5%, 0) scale(1.045);
+  }
+}
+
+.home::before,
+.archive-page::before,
+.transmissions-page::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: -10%;
+  right: -10%;
+  height: min(820px, 95vh);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 62% 52% at 32% 18%,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.014) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 78% 26%,
+      rgba(255, 47, 109, 0.038) 0%,
+      rgba(255, 47, 109, 0.012) 45%,
+      transparent 74%
+    );
+  will-change: transform;
+  animation: darkroom-breathe 26s ease-in-out infinite alternate;
+}
+
+.mycelium-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8% auto;
+  height: 540px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 58% 50% at 24% 18%,
+      rgba(255, 255, 255, 0.024) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 44% at 82% 28%,
+      rgba(255, 47, 109, 0.022) 0%,
+      transparent 70%
+    );
+}
+
+/* Luz cenital estática únicamente detrás de la cabecera de lectura y perfil nodal */
+.case-page::before,
+.broadcast-page::before,
+.node-profile::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 0;
+  right: 0;
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 62% at 38% 12%,
+    rgba(255, 255, 255, 0.036) 0%,
+    rgba(255, 255, 255, 0.012) 48%,
+    transparent 78%
+  );
 }
 
 main {
@@ -377,6 +478,7 @@ img {
 
 .archive-page,
 .transmissions-page {
+  position: relative;
   padding: 2.5rem 0 6rem;
   overflow-x: clip;
 }
@@ -728,6 +830,7 @@ img {
 
 .case-page,
 .broadcast-page {
+  position: relative;
   padding: 2.25rem 0 6rem;
   overflow-x: clip;
 }
@@ -1471,6 +1574,7 @@ html[lang="en"] .case-content .footnotes::before {
   padding: 1.25rem;
   border: 1px solid var(--border);
   background: var(--surface);
+  box-shadow: var(--surface-bevel);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -1615,6 +1719,13 @@ html[lang="en"] .case-content .footnotes::before {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+
+  .home::before,
+  .archive-page::before,
+  .transmissions-page::before {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* ============================================================
@@ -1655,7 +1766,15 @@ html[lang="en"] .case-content .footnotes::before {
   .lite-youtube,
   .copy-citation,
   .case-number,
-  .broadcast-number {
+  .broadcast-number,
+  body::after,
+  .home::before,
+  .archive-page::before,
+  .transmissions-page::before,
+  .mycelium-section::before,
+  .case-page::before,
+  .broadcast-page::before,
+  .node-profile::before {
     display: none !important;
   }
 
