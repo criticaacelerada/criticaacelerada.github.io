@@ -5,6 +5,7 @@ import ReadingProgress from "../../components/ReadingProgress.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import CopyCitation from "../../components/CopyCitation.astro";
 import ArticlePagination from "../../components/ArticlePagination.astro";
+import PlaquetteReader from "../../components/PlaquetteReader.astro";
 import {
   buildCitation,
   estimateReadingTime,
@@ -49,6 +50,8 @@ export async function getStaticPaths() {
 const { alicuota, traduccion, prevAlicuota, nextAlicuota } = Astro.props;
 const { Content, headings } = await render(alicuota);
 
+const isPlaquette = alicuota.data.format === "plaquette";
+const renderedHtml = alicuota.rendered?.html ?? "";
 const lang = alicuota.data.language ?? "es";
 const isEn = lang === "en";
 const numero = String(alicuota.data.numero).padStart(3, "0");
@@ -108,9 +111,27 @@ const nextTarget = nextAlicuota
       : undefined
   }
 >
-  <ReadingProgress />
+  {!isPlaquette && <ReadingProgress />}
 
-  <main class="case-page">
+  {
+    isPlaquette ? (
+      <PlaquetteReader
+        numero={numero}
+        title={alicuota.data.title}
+        description={alicuota.data.description}
+        author={alicuota.data.autor}
+        authorHref={authorNode ? `/nodos/${authorNode.slug}` : undefined}
+        formattedDate={formattedDate}
+        isoDate={alicuota.data.pubDate.toISOString().slice(0, 10)}
+        readingTime={readingTime}
+        renderedHtml={renderedHtml}
+        citation={citation}
+        lang={lang}
+        prev={prevTarget}
+        next={nextTarget}
+      />
+    ) : (
+      <main class="case-page">
     <div class="container">
       <nav
         class="case-breadcrumb"
@@ -243,4 +264,6 @@ const nextTarget = nextAlicuota
       </div>
     </div>
   </main>
+    )
+  }
 </BaseLayout>

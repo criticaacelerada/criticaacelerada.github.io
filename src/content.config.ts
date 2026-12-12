@@ -49,6 +49,7 @@ const ensayos = defineCollection({
 
     language: z.enum(["es", "en"]).default("es"),
     translationKey: z.string().optional(),
+    excludeFromLead: z.boolean().default(false),
 
     video: z
       .object({
@@ -88,6 +89,7 @@ const transmisiones = defineCollection({
     duration: z.string().optional(),
 
     credits: creditsSchema,
+    excludeFromLead: z.boolean().default(false),
   }),
 });
 
@@ -120,6 +122,7 @@ const destilados = defineCollection({
 
     language: z.enum(["es", "en"]).default("es"),
     translationKey: z.string().optional(),
+    excludeFromLead: z.boolean().default(false),
   }),
 });
 
@@ -147,6 +150,8 @@ const alicuotas = defineCollection({
 
     language: z.enum(["es", "en"]).default("es"),
     translationKey: z.string().optional(),
+    format: z.enum(["standard", "plaquette"]).default("standard"),
+    excludeFromLead: z.boolean().default(false),
   }),
 });
 

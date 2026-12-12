@@ -50,6 +50,8 @@ type PublicacionHome = {
   serie: "expedientes" | "transmisiones" | "destilados" | "alicuotas";
   codigo: string;
   tipo: string;
+  format?: "standard" | "plaquette";
+  excludeFromLead: boolean;
   esTransmision: boolean;
   fecha: Date;
   titulo: string;
@@ -75,6 +77,7 @@ const publicaciones: PublicacionHome[] = [
       serie: "expedientes" as const,
       codigo: `EXPEDIENTE ${String(entry.data.expediente).padStart(3, "0")}`,
       tipo: entry.data.translator ? "TRADUCCIÓN TEÓRICA" : "ARCHIVO TEXTUAL",
+      excludeFromLead: entry.data.excludeFromLead,
       esTransmision: false,
       fecha: entry.data.date,
       titulo: entry.data.title,
@@ -91,6 +94,7 @@ const publicaciones: PublicacionHome[] = [
     serie: "transmisiones" as const,
     codigo: `TRANSMISIÓN ${String(entry.data.numero).padStart(3, "0")}`,
     tipo: "ARCHIVO AUDIOVISUAL",
+    excludeFromLead: entry.data.excludeFromLead,
     esTransmision: true,
     fecha: entry.data.pubDate,
     titulo: entry.data.title,
@@ -114,6 +118,7 @@ const publicaciones: PublicacionHome[] = [
       serie: "destilados" as const,
       codigo: `DESTILADO ${String(entry.data.numero).padStart(3, "0")}`,
       tipo: "ARCHIVO DESTILADO",
+      excludeFromLead: entry.data.excludeFromLead,
       esTransmision: false,
       fecha: entry.data.pubDate,
       titulo: entry.data.title,
@@ -138,6 +143,8 @@ const publicaciones: PublicacionHome[] = [
       serie: "alicuotas" as const,
       codigo: `AE—${String(entry.data.numero).padStart(3, "0")}`,
       tipo: "ARCHIVO EXPERIMENTAL",
+      format: entry.data.format,
+      excludeFromLead: entry.data.excludeFromLead,
       esTransmision: false,
       fecha: entry.data.pubDate,
       titulo: entry.data.title,
@@ -153,7 +160,8 @@ const ordenadas = [...publicaciones].sort(
   (a, b) => b.fecha.getTime() - a.fecha.getTime()
 );
 
-const masReciente = ordenadas[0];
+const masReciente =
+  ordenadas.find((item) => !item.excludeFromLead) ?? ordenadas[0];
 
 /* Columna «En circulación»: pulso cruzado del laboratorio sin repetir la apertura */
 const ultimaPorSerie = (serie: PublicacionHome["serie"]) =>
@@ -339,7 +347,12 @@ const ultimaAlicuota = alicuotas[0];
                   <li class="desk-rail-item">
                     <a href={item.hrefEs} class="desk-rail-link">
                       <div class="desk-rail-meta">
-                        <span class="desk-rail-code">{item.codigo}</span>
+                        <span class="desk-rail-code-group">
+                          <span class="desk-rail-code">{item.codigo}</span>
+                          {item.format === "plaquette" && (
+                            <span class="format-badge">PLAQUETTE</span>
+                          )}
+                        </span>
                         <time datetime={item.fecha.toISOString().slice(0, 10)}>
                           {formatShortDate(item.fecha)}
                         </time>
@@ -527,6 +540,7 @@ const ultimaAlicuota = alicuotas[0];
                   >
                     <span class="portal-latest-tag">
                       AE—{String(ultimaAlicuota.data.numero).padStart(3, "0")}
+                      {ultimaAlicuota.data.format === "plaquette" && " · PLAQUETTE"}
                     </span>
                     <span class="portal-latest-title">
                       {ultimaAlicuota.data.title}
@@ -923,6 +937,13 @@ const ultimaAlicuota = alicuotas[0];
     letter-spacing: 0.1em;
     color: var(--meta);
     font-variant-numeric: tabular-nums;
+  }
+
+  .desk-rail-code-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 
   .desk-rail-code {
