@@ -82,6 +82,7 @@ const transmisiones = defineCollection({
 
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     description: z.string(),
     pubDate: z.date(),
     numero: z.number(),
@@ -105,6 +106,7 @@ const destilados = defineCollection({
 
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     numero: z.number(),
@@ -138,6 +140,7 @@ const alicuotas = defineCollection({
 
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     numero: z.number(),

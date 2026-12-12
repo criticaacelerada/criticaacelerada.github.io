@@ -1,5 +1,6 @@
 ---
-title: "Los no poemas del virgo"
+title: "Descenso al systemind"
+subtitle: "Un paseo por las catacumbas de mi nigredo"
 description: "Antología experimental de quince piezas sobre el devenir, el desdevenir y la maquinaria del soft y el hard."
 pubDate: 2026-12-11
 numero: 2
