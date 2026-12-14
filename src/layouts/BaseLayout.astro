@@ -36,7 +36,7 @@ interface Props {
 
 const {
   title,
-  description = "Crítica Acelerada — Laboratorio de Economía Política y Filosofía del Capitalismo Contemporáneo.",
+  description = "Crítica Acelerada — Laboratorio de Economía Política y Filosofía del capitalismo contemporáneo.",
   lang = "es",
   loadKatex = false,
   type = "website",
@@ -192,13 +192,19 @@ const jsonLd =
   </head>
 
   <body data-page-type={type}>
+    <a class="skip-link" href="#contenido">
+      {lang === "en" ? "Skip to content" : "Saltar al contenido"}
+    </a>
+
     <SiteMasthead
       currentPath={Astro.url.pathname}
       runningCode={runningCode}
       runningTitle={runningTitle}
     />
 
-    <slot />
+    <div id="contenido" style="flex: 1; display: flex; flex-direction: column;">
+      <slot />
+    </div>
 
     <SocialFooter />
   </body>

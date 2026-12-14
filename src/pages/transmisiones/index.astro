@@ -1,20 +1,22 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionMark from "../../components/SectionMark.astro";
 import { getCollection } from "astro:content";
-import { formatShortDate } from "../../lib/editorial";
-import transmisionesVisual from "../../assets/images/transmisiones.png";
+import { formatEditorialDate } from "../../lib/editorial";
 
 const transmisiones = (await getCollection("transmisiones")).sort(
   (a, b) =>
     b.data.numero - a.data.numero ||
     b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
+
+const formatCardDate = (date: Date) =>
+  formatEditorialDate(date, "es").replace(/\./g, "").toUpperCase();
 ---
 
 <BaseLayout
   title="Transmisiones | Crítica Acelerada"
-  description="Conversaciones, podcasts y registros audiovisuales del laboratorio Crítica Acelerada."
+  description="Conversaciones, monólogos y registros audiovisuales de Crítica Acelerada."
   lang="es"
 >
   <main class="transmissions-page">
@@ -22,10 +24,15 @@ const transmisiones = (await getCollection("transmisiones")).sort(
       <section class="transmissions-hero">
         <div class="transmissions-intro">
           <p class="eyebrow">CA / 02 · ARCHIVO AUDIOVISUAL</p>
-          <h1>Transmisiones</h1>
+          <div class="archive-heading-row">
+            <span class="archive-mark-inline" aria-hidden="true">
+              <SectionMark variant="transmisiones" size={30} />
+            </span>
+            <h1>Transmisiones</h1>
+          </div>
           <p class="mission">
-            Conversaciones, monólogos y registros audiovisuales producidos por el
-            laboratorio.
+            Conversaciones, monólogos y registros audiovisuales sobre economía
+            política, tecnología y filosofía contemporánea.
           </p>
 
           <div class="transmissions-meta">
@@ -37,86 +44,81 @@ const transmisiones = (await getCollection("transmisiones")).sort(
         </div>
 
         <div class="transmissions-visual" aria-hidden="true">
-          <Image
-            src={transmisionesVisual}
-            alt=""
-            widths={[320, 540]}
-            sizes="270px"
-            format="webp"
-            quality={85}
-          />
-          <p>SEÑAL ABIERTA</p>
+          <SectionMark variant="transmisiones" size={64} />
+          <p>ARCHIVO AUDIOVISUAL</p>
         </div>
       </section>
 
       <section class="transmissions-list">
-        <div class="transmissions-list-header is-media">
-          <span>N.º</span>
-          <span>SEÑAL</span>
-          <span>TRANSMISIÓN</span>
-          <span>ACCESO</span>
-        </div>
-
-        {
-          transmisiones.map((transmision) => (
-            <article class="transmission-entry is-media">
-              <div class="number">
-                {String(transmision.data.numero).padStart(3, "0")}
-              </div>
-
-              <a
-                class="transmission-thumb"
-                href={`/transmisiones/${transmision.id}`}
-                aria-label={`Ver transmisión ${transmision.data.title}`}
-              >
-                {transmision.data.youtubeId ? (
-                  <img
-                    src={`https://i.ytimg.com/vi/${transmision.data.youtubeId}/hqdefault.jpg`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <span class="transmission-thumb-empty" aria-hidden="true" />
-                )}
-                {transmision.data.duration && (
-                  <span class="transmission-duration">
-                    {transmision.data.duration}
-                  </span>
-                )}
-              </a>
-
-              <div class="content">
-                <h2>
-                  <a href={`/transmisiones/${transmision.id}`}>
-                    {transmision.data.title}
-                  </a>
-                </h2>
-
-                <p>{transmision.data.description}</p>
-
-                <div class="essay-meta-row">
-                  <span>CRÍTICA ACELERADA</span>
-                  <time datetime={transmision.data.pubDate.toISOString().slice(0, 10)}>
-                    {formatShortDate(transmision.data.pubDate)}
-                  </time>
-                  {transmision.data.duration && (
-                    <span>{transmision.data.duration}</span>
-                  )}
-                </div>
-              </div>
-
-              <div class="transmission-actions">
+        <div class="archive-grid">
+          {
+            transmisiones.map((transmision) => (
+              <article class="transmission-entry">
                 <a
-                  class="read-link"
+                  class="transmission-thumb"
                   href={`/transmisiones/${transmision.id}`}
+                  aria-label={`Ver transmisión ${transmision.data.title}`}
                 >
-                  Ver señal →
+                  {transmision.data.youtubeId ? (
+                    <img
+                      src={`https://i.ytimg.com/vi/${transmision.data.youtubeId}/hqdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="transmission-thumb-empty" aria-hidden="true" />
+                  )}
+                  {transmision.data.duration && (
+                    <span class="transmission-duration">
+                      {transmision.data.duration}
+                    </span>
+                  )}
                 </a>
-              </div>
-            </article>
-          ))
-        }
+
+                <div class="card-top-meta">
+                  <span class="card-code">
+                    TRANSMISIÓN {String(transmision.data.numero).padStart(3, "0")}
+                  </span>
+                  <time
+                    class="card-date"
+                    datetime={transmision.data.pubDate.toISOString().slice(0, 10)}
+                  >
+                    {formatCardDate(transmision.data.pubDate)}
+                  </time>
+                </div>
+
+                <div class="content">
+                  <h2>
+                    <a href={`/transmisiones/${transmision.id}`}>
+                      {transmision.data.title}
+                    </a>
+                  </h2>
+
+                  <p>{transmision.data.description}</p>
+                </div>
+
+                <div class="card-foot">
+                  <div class="essay-meta-row">
+                    <span>AUDIOVISUAL</span>
+                    {transmision.data.duration && (
+                      <span>{transmision.data.duration}</span>
+                    )}
+                  </div>
+
+                  <div class="transmission-actions">
+                    <a
+                      class="read-link"
+                      href={`/transmisiones/${transmision.id}`}
+                    >
+                      Ver señal →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
       </section>
     </div>
   </main>

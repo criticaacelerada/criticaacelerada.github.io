@@ -1,33 +1,59 @@
 /* ============================================================
    CRÍTICA ACELERADA — DESIGN TOKENS
-   Estética editorial papel carbón (#070709) + acento (#ff2f6d)
+   Obsidiana mate (#070709) · Carmesí (#ff2f6d)
+   Tipografía: Newsreader + IBM Plex Sans + IBM Plex Mono
 ============================================================ */
 
 :root {
-  /* Superficies papel carbón y planos de profundidad */
+  /* Superficies obsidiana y planos elevados */
   --bg: #070709;
-  --surface: #0f0f12;
-  --surface-hover: #16161b;
-  --surface-elevated: #1c1c22;
-  --surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --surface: #0e0e12;
+  --surface-hover: #131318;
+  --surface-elevated: #18181f;
+  --surface-bevel: none;
 
-  /* Tinta y contraste (WCAG AA+, calibrado anti-halación AMOLED) */
-  --text: #efefef;
-  --text-body: #d8d8d6;
-  --muted: #a3a3a3;
-  --meta: #8a8a8a;
+  /* Tinta y contraste (WCAG AA/AAA sobre #070709 y #0e0e12) */
+  --text: #f2f2f0;
+  --text-body: #d6d6d2;
+  --muted: #a6a6a2;
+  --meta: #8a8a8e;
 
-  /* Líneas y filetes editoriales */
-  --border: rgba(255, 255, 255, 0.14);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  /* Líneas y filetes editoriales neutros en reposo */
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.18);
 
-  /* Acento original de Crítica Acelerada */
+  /* Acento carmesí y estados interactivos (:hover / :focus-visible / :active) */
   --accent: #ff2f6d;
   --accent-text: #ff2f6d;
   --accent-hover: #e01f5b;
-  --accent-soft: rgba(255, 47, 109, 0.12);
-  --on-accent: #000000;
+  --accent-soft: rgba(255, 47, 109, 0.06);
+  --accent-glow: rgba(255, 47, 109, 0.085);
+  --accent-border: rgba(255, 47, 109, 0.45);
+  --halo-crimson: radial-gradient(
+    circle,
+    rgba(255, 47, 109, 0.13) 0%,
+    rgba(7, 7, 9, 0) 70%
+  );
+  --card-hover-bg: radial-gradient(
+    ellipse 90% 80% at 85% 15%,
+    rgba(255, 47, 109, 0.08) 0%,
+    var(--surface-hover) 72%
+  );
+  --card-active-bg: radial-gradient(
+    ellipse 92% 82% at 82% 18%,
+    rgba(255, 47, 109, 0.115) 0%,
+    var(--surface-hover) 75%
+  );
+  --panel-lead-hover-bg: linear-gradient(
+    230deg,
+    rgba(255, 47, 109, 0.095) 0%,
+    rgba(19, 19, 24, 0.98) 48%,
+    var(--surface-hover) 100%
+  );
+  /* Patrón estático ligero de granito fino (SVG 64x64 sin filtros pesados) */
+  --bg-granite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff'%3E%3Crect x='3' y='5' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='14' y='2' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='27' y='9' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='41' y='4' width='1' height='1' fill-opacity='0.035'/%3E%3Crect x='55' y='11' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='8' y='18' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='21' y='22' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='36' y='17' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='49' y='24' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='61' y='19' width='1' height='1' fill-opacity='0.035'/%3E%3Crect x='5' y='31' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='17' y='35' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='31' y='29' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='44' y='37' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='58' y='33' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='11' y='46' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='24' y='49' width='1' height='1' fill-opacity='0.035'/%3E%3Crect x='38' y='44' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='52' y='51' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='2' y='59' width='1' height='1' fill-opacity='0.035'/%3E%3Crect x='19' y='61' width='1' height='1' fill-opacity='0.04'/%3E%3Crect x='33' y='56' width='1' height='1' fill-opacity='0.03'/%3E%3Crect x='47' y='62' width='1' height='1' fill-opacity='0.045'/%3E%3Crect x='60' y='57' width='1' height='1' fill-opacity='0.035'/%3E%3C/g%3E%3Cg fill='%23000000'%3E%3Crect x='9' y='9' width='1' height='1' fill-opacity='0.35'/%3E%3Crect x='29' y='15' width='1' height='1' fill-opacity='0.3'/%3E%3Crect x='46' y='12' width='1' height='1' fill-opacity='0.35'/%3E%3Crect x='15' y='28' width='1' height='1' fill-opacity='0.3'/%3E%3Crect x='39' y='30' width='1' height='1' fill-opacity='0.35'/%3E%3Crect x='54' y='41' width='1' height='1' fill-opacity='0.3'/%3E%3Crect x='26' y='54' width='1' height='1' fill-opacity='0.35'/%3E%3Crect x='7' y='52' width='1' height='1' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  --on-accent: #070709;
   --selection-bg: rgba(255, 47, 109, 0.28);
 
   /* Tipografía */
@@ -35,21 +61,41 @@
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Escala tipográfica base (piso estricto >= 12px) */
+  /* Escala tipográfica fluida (piso estricto >= 12px) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-reading: 1.125rem;
+  --text-base: clamp(0.95rem, 0.92rem + 0.16vw, 1rem);
+  --text-lead: clamp(1rem, 0.96rem + 0.28vw, 1.125rem);
+  --text-reading: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --leading-reading: 1.82;
 
-  /* Retícula y lectura */
-  --max-width: 1180px;
-  --gutter: 2.5rem;
-  --measure: 43rem;
-  --masthead-height: 62px;
+  --text-display: clamp(2.2rem, 1.55rem + 3.2vw, 4.35rem);
+  --text-h1: clamp(1.85rem, 1.38rem + 2.25vw, 3.1rem);
+  --text-h2: clamp(1.32rem, 1.16rem + 0.75vw, 1.78rem);
+  --text-h3: clamp(1.15rem, 1.06rem + 0.42vw, 1.38rem);
+
+  /* Retícula, lectura y espacio negativo */
+  --max-width: 1140px;
+  --gutter-x: clamp(1.75rem, 4vw, 2.5rem);
+  --gutter: calc(var(--gutter-x) * 2);
+  --measure: 76ch;
+  --masthead-height: 60px;
+  --space-section: clamp(3rem, 6.5vw, 5rem);
+  --radius: 0px;
 }
 
-@media (max-width: 768px) {
+/* Tableta (640px–1024px) */
+@media (max-width: 1024px) {
   :root {
-    --gutter: 2rem;
+    --gutter-x: clamp(1.5rem, 4vw, 2.25rem);
+  }
+}
+
+/* Teléfono (320px–639px) */
+@media (max-width: 639px) {
+  :root {
+    --gutter-x: clamp(1.25rem, 5vw, 1.75rem);
+    --masthead-height: 56px;
+    --leading-reading: 1.78;
   }
 }

@@ -100,7 +100,7 @@ const totalCount = filters[0]?.count ?? 0;
     gap: 0.85rem 1.5rem;
     margin-bottom: 1.75rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border);
   }
 
   .archive-filter-group {
@@ -108,15 +108,17 @@ const totalCount = filters[0]?.count ?? 0;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+    max-width: 100%;
   }
 
   .archive-filter-chip {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    min-height: 38px;
-    padding: 0.35rem 0.8rem;
-    background: transparent;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    background: var(--surface);
     border: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--font-mono);
@@ -124,30 +126,37 @@ const totalCount = filters[0]?.count ?? 0;
     font-weight: 500;
     letter-spacing: 0.11em;
     text-transform: uppercase;
+    white-space: nowrap;
     cursor: pointer;
-    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    transition: all 0.2s ease-in-out;
   }
 
-  .archive-filter-chip:hover {
+  .archive-filter-chip:hover,
+  .archive-filter-chip:focus-visible {
     color: var(--text);
-    border-color: var(--border-strong);
-    background: var(--surface);
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+  }
+
+  .archive-filter-chip:active {
+    border-color: var(--accent);
+    background: var(--accent-glow);
   }
 
   .archive-filter-chip.is-active {
-    background: var(--accent);
+    background: var(--accent-glow);
     border-color: var(--accent);
-    color: var(--on-accent);
+    color: var(--text);
     font-weight: 600;
   }
 
   .archive-filter-count {
     font-variant-numeric: tabular-nums;
-    opacity: 0.72;
+    color: var(--meta);
   }
 
   .archive-filter-chip.is-active .archive-filter-count {
-    opacity: 0.85;
+    color: var(--accent-text);
   }
 
   .archive-filter-status {
@@ -156,5 +165,28 @@ const totalCount = filters[0]?.count ?? 0;
     letter-spacing: 0.12em;
     color: var(--meta);
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 639px) {
+    .archive-filters {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+    }
+
+    .archive-filter-group {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .archive-filter-group::-webkit-scrollbar {
+      display: none;
+    }
   }
 </style>

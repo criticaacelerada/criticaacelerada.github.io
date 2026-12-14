@@ -31,9 +31,9 @@ export const nodes: NodeProfile[] = [
         // perfiles, enlaces, créditos ni trazas existentes.
         slug: "oliver-carmenez",
 
-        code: "CA / NODO 001",
+        code: "CA / EDICIÓN",
         name: "OLIVER CARMENEZ (Virgo Nocturno)",
-        role: "NODO SEMILLA",
+        role: "EDICIÓN E INVESTIGACIÓN",
         status: "ACTIVO",
 
         aliases: [
@@ -52,7 +52,7 @@ export const nodes: NodeProfile[] = [
         ],
 
         professional:
-            "Investigador independiente radicado en México. Es ingeniero químico y economista, y actualmente cursa la Maestría en Ciencias Económicas. Forma parte del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas (IIEc) de la Universidad Nacional Autónoma de México (UNAM) y participa como nodo semilla de Crítica Acelerada. Sus líneas de investigación se articulan en torno a la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo, con particular interés en las transformaciones contemporáneas del capitalismo y sus dimensiones tecnológicas, ecológicas y sociales.",
+            "Investigador independiente radicado en México. Es ingeniero químico y economista, y actualmente cursa la Maestría en Ciencias Económicas. Forma parte del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas (IIEc) de la Universidad Nacional Autónoma de México (UNAM) y edita Crítica Acelerada. Sus líneas de investigación se articulan en torno a la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo, con particular interés en las transformaciones contemporáneas del capitalismo y sus dimensiones tecnológicas, ecológicas y sociales.",
 
 
 
@@ -66,9 +66,9 @@ export const nodes: NodeProfile[] = [
     {
         slug: "diego-gimenez-vila",
 
-        code: "CA / NODO 002",
+        code: "CA / COLABORACIÓN",
         name: "DIEGO GIMÉNEZ VILA (DAGA)",
-        role: "NODO DE CO-AGENCIAMIENTO",
+        role: "COLABORADOR",
         status: "ACTIVO",
         location: "VALENCIA · ESPAÑA",
 

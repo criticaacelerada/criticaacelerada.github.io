@@ -143,10 +143,17 @@ const printLabel = lang === "en" ? "PRINT / PDF" : "IMPRIMIR / PDF";
     transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .copy-citation-btn:hover {
+  .copy-citation-btn:hover,
+  .copy-citation-btn:focus-visible {
+    color: var(--text);
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+  }
+
+  .copy-citation-btn:active {
     color: var(--text);
     border-color: var(--accent);
-    background: var(--surface-hover);
+    background: var(--accent-glow);
   }
 
   .copy-citation-btn.is-copied {

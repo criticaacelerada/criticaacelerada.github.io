@@ -146,9 +146,11 @@ const thumbUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
   }
 
   .lite-youtube-trigger:hover .lite-youtube-play,
+  .lite-youtube-trigger:active .lite-youtube-play,
   .lite-youtube-trigger:focus-visible .lite-youtube-play {
     border-color: var(--accent);
-    background: #000000;
+    background: var(--surface-hover);
+    color: var(--text);
   }
 
   .lite-youtube-duration {

@@ -1,0 +1,586 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandMark from "../components/BrandMark.astro";
+import SectionMark from "../components/SectionMark.astro";
+import { nodes } from "../data/nodos";
+
+const series = [
+  {
+    code: "01",
+    variant: "expedientes" as const,
+    title: "Expedientes",
+    href: "/expedientes",
+    description:
+      "Ensayos originales, notas de investigación y traducciones teóricas dedicadas a la crítica del valor, la tecnología, la ecología política y las crisis del capitalismo contemporáneo.",
+  },
+  {
+    code: "02",
+    variant: "transmisiones" as const,
+    title: "Transmisiones",
+    href: "/transmisiones",
+    description:
+      "Conversaciones, monólogos y registros audiovisuales que trasladan la discusión filosófica y económica al formato hablado.",
+  },
+  {
+    code: "03",
+    variant: "destilados" as const,
+    title: "Destilados",
+    href: "/destilados",
+    description:
+      "Síntesis críticas y lecturas comentadas de libros, artículos y obras de referencia fundamentales para el debate actual.",
+  },
+  {
+    code: "04",
+    variant: "alicuotas" as const,
+    title: "Alícuotas Experimentales",
+    href: "/alicuotas",
+    description:
+      "Fragmentos, plaquettes e intervenciones donde la escritura opera como espacio formal al margen del ensayo clásico.",
+  },
+];
+---
+
+<BaseLayout
+  title="Qué es Crítica Acelerada | Crítica Acelerada"
+  description="Crítica Acelerada — Laboratorio de Economía Política y Filosofía del capitalismo contemporáneo."
+  lang="es"
+>
+  <main class="about-page">
+    <div class="container">
+      <!-- =====================================================
+           1. CABECERA EDITORIAL (2 COLUMNAS >= 768px)
+      ====================================================== -->
+      <header class="about-hero">
+        <div class="about-hero-copy">
+          <p class="eyebrow">SOBRE EL PROYECTO</p>
+          <h1>Qué es Crítica Acelerada</h1>
+        </div>
+
+        <div class="about-hero-mark" aria-hidden="true">
+          <div class="about-mark-halo">
+            <BrandMark variant="hero" size={160} class="about-mark-svg" />
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           2. PRESENTACIÓN EDITORIAL (PANEL ELEVADO ENMARCADO)
+      ====================================================== -->
+      <section class="about-statement" aria-label="Presentación editorial">
+        <div class="about-manifesto-panel">
+          <div class="about-prose">
+            <p>
+              Crítica Acelerada es un Laboratorio de Economía Política y Filosofía
+              del capitalismo contemporáneo, orientado a la exégesis crítica.
+            </p>
+
+            <p>
+              La disolución de las fronteras entre lo analógico y lo digital, la
+              hecatombe climática y ambiental, y el péndulo entre tecnofobia y
+              tecnofilia ante la antropocentrización exhiben el agotamiento de
+              nuestros marcos conceptuales. Frente a ello, el proyecto busca
+              (im)pensar el presente, dialogar con tradiciones heterodoxas y
+              (des)aprender categorías heredadas que ya no bastan para nombrar la
+              realidad material.
+            </p>
+
+            <p>
+              Fuera de la coyuntura efímera y de la academia cerrada, Crítica
+              Acelerada reúne ensayos, traducciones, síntesis críticas,
+              conversaciones audiovisuales y escritura experimental en un archivo
+              de acceso libre, editado en la Ciudad de México.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3. LAS SERIES DEL ARCHIVO (2 COL >= 768px / 1 COL MÓVIL)
+      ====================================================== -->
+      <section class="about-section" aria-labelledby="series-heading">
+        <header class="about-section-head">
+          <h2 id="series-heading">Series del archivo</h2>
+          <span class="about-section-meta">04 SERIES</span>
+        </header>
+
+        <ul class="series-grid">
+          {
+            series.map((item) => (
+              <li class="series-card">
+                <div class="series-card-top">
+                  <span class="series-mark-frame" aria-hidden="true">
+                    <SectionMark variant={item.variant} size={36} />
+                  </span>
+                  <span class="series-code">{item.code}</span>
+                </div>
+
+                <h3>
+                  <a href={item.href}>{item.title}</a>
+                </h3>
+
+                <p>{item.description}</p>
+
+                <a class="read-link" href={item.href}>
+                  <span>Explorar {item.title.split(" ")[0]}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- =====================================================
+           4. EDICIÓN Y COLABORACIONES (2 COL >= 768px)
+      ====================================================== -->
+      <section class="about-section" aria-labelledby="credits-heading">
+        <header class="about-section-head">
+          <h2 id="credits-heading">Edición y colaboraciones</h2>
+        </header>
+
+        <p class="about-credits-lead">
+          Crítica Acelerada es impulsado y editado por Oliver Carmenez, en
+          diálogo abierto con investigadores, traductores y colaboradores
+          invitados.
+        </p>
+
+        <ul class="contributors-grid">
+          {
+            nodes.map((person) => (
+              <li class="contributor-card">
+                <div class="contributor-top">
+                  <span class="contributor-role">{person.role}</span>
+                  {person.location && (
+                    <span class="contributor-loc">{person.location}</span>
+                  )}
+                </div>
+
+                <h3>
+                  <a href={`/nodos/${person.slug}`}>
+                    {person.aliases[0] ?? person.name}
+                  </a>
+                </h3>
+
+                <p class="contributor-fields">
+                  {person.fields.slice(0, 3).join(" · ")}
+                </p>
+
+                <a class="read-link" href={`/nodos/${person.slug}`}>
+                  <span>Ver perfil y archivo</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- =====================================================
+           5. CONTACTO Y CIRCULACIÓN
+      ====================================================== -->
+      <section class="about-section about-contact" aria-labelledby="contact-heading">
+        <header class="about-section-head">
+          <h2 id="contact-heading">Contacto y circulación</h2>
+        </header>
+
+        <div class="about-contact-panel">
+          <p>
+            Para correspondencia, propuestas de traducción, comentarios o
+            diálogo editorial:
+          </p>
+
+          <div class="about-contact-links">
+            <a href="mailto:critica.acelerada@tutamail.com">
+              critica.acelerada@tutamail.com
+            </a>
+            <a href="/rss.xml" class="is-accent">Feed RSS ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding: clamp(2rem, 4.5vw, 3.5rem) 0 var(--space-section);
+    overflow-x: clip;
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 0.75rem 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-hero h1 {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .about-hero-mark {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .about-mark-halo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 176px;
+    aspect-ratio: 1;
+    padding: 1rem;
+    background: var(--halo-crimson);
+  }
+
+  .about-mark-svg {
+    width: 100%;
+    height: auto;
+    color: var(--text);
+  }
+
+  .about-statement {
+    padding: clamp(2rem, 4.5vw, 3.25rem) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-manifesto-panel {
+    width: 100%;
+    padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.35rem, 4.2vw, 3.15rem);
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+  }
+
+  .about-prose {
+    width: 100%;
+    max-width: none;
+  }
+
+  .about-prose p {
+    margin: 0 0 1.45rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-reading);
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .about-prose p:first-child {
+    font-size: clamp(1.2rem, 1.08rem + 0.48vw, 1.44rem);
+    line-height: 1.58;
+    color: var(--text);
+  }
+
+  .about-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-section {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-section:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .about-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.95rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-section-head h2 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--meta);
+  }
+
+  .about-section-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    color: var(--meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Series grid (2 columnas >= 768px) */
+  .series-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .series-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.25s ease-in-out;
+  }
+
+  .series-card:hover,
+  .series-card:focus-within {
+    border-color: var(--accent);
+    background: var(--card-hover-bg);
+  }
+
+  .series-card:active {
+    border-color: var(--accent);
+    background: var(--card-active-bg);
+  }
+
+  .series-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .series-mark-frame {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(
+        circle,
+        rgba(255, 47, 109, 0.14) 0%,
+        rgba(14, 14, 18, 0) 72%
+      ),
+      var(--bg);
+  }
+
+  .series-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .series-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--text);
+  }
+
+  .series-card h3 a {
+    transition: color 0.2s ease;
+  }
+
+  .series-card h3 a:hover {
+    color: var(--accent-text);
+  }
+
+  .series-card p {
+    margin: 0.75rem 0 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  /* Edición y colaboraciones (2 columnas >= 768px) */
+  .about-credits-lead {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .contributors-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .contributor-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.25s ease-in-out;
+  }
+
+  .contributor-card:hover,
+  .contributor-card:focus-within {
+    border-color: var(--accent);
+    background: var(--card-hover-bg);
+  }
+
+  .contributor-card:active {
+    border-color: var(--accent);
+    background: var(--card-active-bg);
+  }
+
+  .contributor-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contributor-role {
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .contributor-loc {
+    color: var(--meta);
+  }
+
+  .contributor-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.32rem, 1.15rem + 0.7vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .contributor-card h3 a {
+    transition: color 0.2s ease;
+  }
+
+  .contributor-card h3 a:hover {
+    color: var(--accent-text);
+  }
+
+  .contributor-fields {
+    margin: 0.75rem 0 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  /* Contacto */
+  .about-contact-panel {
+    width: 100%;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+  }
+
+  .about-contact-panel p {
+    margin: 0 0 1.15rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: 1.68;
+    color: var(--muted);
+  }
+
+  .about-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .about-contact-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border-strong);
+    word-break: break-word;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .about-contact-links a:hover,
+  .about-contact-links a:active {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent);
+  }
+
+  .about-contact-links a.is-accent {
+    color: var(--accent-text);
+    border-bottom-color: var(--accent);
+  }
+
+  .about-contact-links a.is-accent:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 1024px) {
+    .series-grid,
+    .contributors-grid {
+      gap: 1.25rem;
+    }
+
+    .about-mark-halo {
+      width: 148px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .about-hero-mark {
+      justify-content: flex-start;
+    }
+
+    .about-mark-halo {
+      width: 92px;
+      padding: 0.45rem;
+    }
+
+    .series-grid,
+    .contributors-grid {
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+  }
+</style>

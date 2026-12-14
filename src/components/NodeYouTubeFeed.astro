@@ -201,8 +201,14 @@ const { handle, label, url } = Astro.props;
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  .youtube-feed :global(.youtube-card:hover) {
-    background: var(--surface-hover);
+  .youtube-feed :global(.youtube-card:hover),
+  .youtube-feed :global(.youtube-card:focus-visible) {
+    background: var(--card-hover-bg);
+    border-color: var(--accent);
+  }
+
+  .youtube-feed :global(.youtube-card:active) {
+    background: var(--card-active-bg);
     border-color: var(--accent);
   }
 
@@ -279,7 +285,7 @@ const { handle, label, url } = Astro.props;
     transform: translate(3px, -3px);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .youtube-feed-head {
       align-items: flex-start;
       flex-direction: column;

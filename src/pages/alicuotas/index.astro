@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArchiveFilterBar from "../../components/ArchiveFilterBar.astro";
+import SectionMark from "../../components/SectionMark.astro";
 import { getCollection } from "astro:content";
-import { formatShortDate } from "../../lib/editorial";
-import alicuotasVisual from "../../assets/images/alicuotas.png";
+import { formatEditorialDate } from "../../lib/editorial";
 
 const documentos = await getCollection("alicuotas");
 
@@ -45,6 +44,9 @@ const filterOptions = [
   { id: "all", label: "TODOS", count: alicuotas.length },
   { id: "en", label: "CON VERSIÓN EN", count: countConEn },
 ].filter((f) => f.id === "all" || f.count > 0);
+
+const formatCardDate = (date: Date) =>
+  formatEditorialDate(date, "es").replace(/\./g, "").toUpperCase();
 ---
 
 <BaseLayout
@@ -57,10 +59,15 @@ const filterOptions = [
       <section class="archive-hero">
         <div class="archive-intro">
           <p class="eyebrow">CA / 04 · ARCHIVO EXPERIMENTAL</p>
-          <h1>Alícuotas Experimentales</h1>
+          <div class="archive-heading-row">
+            <span class="archive-mark-inline" aria-hidden="true">
+              <SectionMark variant="alicuotas" size={30} />
+            </span>
+            <h1>Alícuotas Experimentales</h1>
+          </div>
           <p class="mission">
-            Fragmentos, intervenciones y muestras textuales que experimentan con
-            las formas, los lenguajes y los límites de la producción crítica.
+            Fragmentos, plaquettes e intervenciones textuales que exploran las
+            formas, los lenguajes y los límites de la escritura crítica.
           </p>
 
           <div class="archive-meta">
@@ -70,14 +77,7 @@ const filterOptions = [
         </div>
 
         <div class="archive-visual" aria-hidden="true">
-          <Image
-            src={alicuotasVisual}
-            alt=""
-            widths={[320, 540]}
-            sizes="270px"
-            format="webp"
-            quality={85}
-          />
+          <SectionMark variant="alicuotas" size={64} />
           <p>ARCHIVO EXPERIMENTAL</p>
         </div>
       </section>
@@ -89,69 +89,80 @@ const filterOptions = [
           totalLabel="MUESTRAS"
         />
 
-        <div class="archive-list-header">
-          <span>AE</span>
-          <span>MUESTRA</span>
-          <span>IDIOMA</span>
-        </div>
+        <div class="archive-grid">
+          {
+            alicuotas.map(({ principal, idiomas }) => {
+              const tags = idiomas.length > 1 ? "en" : "solo-es";
 
-        {
-          alicuotas.map(({ principal, idiomas }) => {
-            const tags = idiomas.length > 1 ? "en" : "solo-es";
-
-            return (
-            <article class="essay" data-filter-tags={tags}>
-              <div class="number">
-                <span>AE—{String(principal.data.numero).padStart(3, "0")}</span>
-                {principal.data.format === "plaquette" && (
-                  <span class="format-badge">PLAQUETTE</span>
-                )}
-              </div>
-
-              <div class="content">
-                <h2>
-                  <a href={`/alicuotas/${principal.id}`}>
-                    {principal.data.title}
-                  </a>
-                </h2>
-
-                <p>{principal.data.description}</p>
-
-                <div class="essay-meta-row">
-                  <span>{principal.data.autor}</span>
-                  <time datetime={principal.data.pubDate.toISOString().slice(0, 10)}>
-                    {formatShortDate(principal.data.pubDate)}
-                  </time>
-                </div>
-              </div>
-
-              <div class="essay-actions">
-                {idiomas.length > 1 ? (
-                  <div class="language-switch" aria-label="Idiomas disponibles">
-                    {idiomas.map((version) => (
-                      <a
-                        class:list={[
-                          "language-chip",
-                          { "is-primary": version.id === principal.id },
-                        ]}
-                        href={`/alicuotas/${version.id}`}
-                        lang={version.data.language}
-                        aria-label={`Leer ${principal.data.title} en ${version.data.language.toUpperCase()}`}
-                      >
-                        {version.data.language.toUpperCase()}
-                      </a>
-                    ))}
+              return (
+                <article class="essay" data-filter-tags={tags}>
+                  <div class="card-top-meta">
+                    <span class="card-code-group">
+                      <span class="card-code">
+                        AE—{String(principal.data.numero).padStart(3, "0")}
+                      </span>
+                      {principal.data.format === "plaquette" && (
+                        <span class="format-badge">PLAQUETTE</span>
+                      )}
+                    </span>
+                    <time
+                      class="card-date"
+                      datetime={principal.data.pubDate.toISOString().slice(0, 10)}
+                    >
+                      {formatCardDate(principal.data.pubDate)}
+                    </time>
                   </div>
-                ) : (
-                  <a class="read-link" href={`/alicuotas/${principal.id}`}>
-                    Leer →
-                  </a>
-                )}
-              </div>
-            </article>
-            );
-          })
-        }
+
+                  <div class="content">
+                    <h2>
+                      <a href={`/alicuotas/${principal.id}`}>
+                        {principal.data.title}
+                      </a>
+                    </h2>
+
+                    <p>{principal.data.description}</p>
+                  </div>
+
+                  <div class="card-foot">
+                    <div class="essay-meta-row">
+                      <span>{principal.data.autor}</span>
+                    </div>
+
+                    <div class="essay-actions">
+                      {idiomas.length > 1 ? (
+                        <div
+                          class="language-switch"
+                          aria-label="Idiomas disponibles"
+                        >
+                          {idiomas.map((version) => (
+                            <a
+                              class:list={[
+                                "language-chip",
+                                { "is-primary": version.id === principal.id },
+                              ]}
+                              href={`/alicuotas/${version.id}`}
+                              lang={version.data.language}
+                              aria-label={`Leer ${principal.data.title} en ${version.data.language.toUpperCase()}`}
+                            >
+                              {version.data.language.toUpperCase()}
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <a
+                          class="read-link"
+                          href={`/alicuotas/${principal.id}`}
+                        >
+                          Leer →
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
       </section>
     </div>
   </main>

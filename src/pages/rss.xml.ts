@@ -57,7 +57,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Crítica Acelerada",
     description:
-      "Laboratorio de Economía Política y Filosofía del Capitalismo Contemporáneo.",
+      "Laboratorio de Economía Política y Filosofía del capitalismo contemporáneo.",
     site: context.site ?? "https://criticaacelerada.com",
     items,
     customData: `<language>es-mx</language>`,
