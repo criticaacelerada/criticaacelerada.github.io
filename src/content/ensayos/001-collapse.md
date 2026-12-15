@@ -5,7 +5,7 @@ date: 2026-07-26
 expediente: 1
 descripcion: "COLLAPSE AS AN OBJECT OF RESEARCH IN THE TWENTY-FIRST CENTURY"
 
-author: "Oliver Carmenez"
+author: "S. Oliver Carménez"
 role: "SEED NODE"
 
 language: "en"
@@ -15,7 +15,7 @@ translationKey: "exp001"
 
 ## Contributor Dossier
 
-**Oliver Carmenez (Virgo Nocturno)**
+**S. Oliver Carménez**
 
 Independent researcher based in Mexico. Chemical engineer and economist. He is currently pursuing a Master's degree in Economic Sciences. He is a member of the Laboratory for the Study of Transnational Corporations at the Institute for Economic Research (IIEc), National Autonomous University of Mexico (UNAM), and the seed node of **Crítica Acelerada**. His research focuses on collapsology, critical accelerationism, and the political economy of data.
 

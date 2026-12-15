@@ -6,7 +6,7 @@ descripcion: "El xenofeminismo y el tiempo queer en Le Guin y Klages "
 
 author: "Alden Nagel"
 role: "CONTRIBUTOR"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 
 language: "es"
 translationKey: "exp003"

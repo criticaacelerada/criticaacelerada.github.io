@@ -6,7 +6,7 @@ descripcion: "Sobre la importancia de la producción de plusvalor relativo para 
 
 author: "Claus Peter Ortlieb"
 role: "TRADUCCIÓN TEÓRICA"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 sourceLanguage: "de"
 sourceTitle: "Ein Widerspruch von Stoff und Form. Zur Bedeutung der Produktion des relativen Mehrwerts für die finale Krisendynamik"
 sourceUrl: "https://www.exit-online.org/ein-widerspruch-von-stoff-und-form/"
@@ -336,7 +336,7 @@ También en esto se equivoca. No se trata del fin de un «adversario», sino del
 
 ### Fuente de la traducción
 
-Traducción al español realizada por **Oliver Carmenez** a partir del original alemán de *Ein Widerspruch von Stoff und Form. Zur Bedeutung der Produktion des relativen Mehrwerts für die finale Krisendynamik* (12 de septiembre de 2008; publicado posteriormente en *EXIT!* n.º 6, 2009), disponible en [exit-online.org](https://www.exit-online.org/ein-widerspruch-von-stoff-und-form/).
+Traducción al español realizada por **S. Oliver Carménez** a partir del original alemán de *Ein Widerspruch von Stoff und Form. Zur Bedeutung der Produktion des relativen Mehrwerts für die finale Krisendynamik* (12 de septiembre de 2008; publicado posteriormente en *EXIT!* n.º 6, 2009), disponible en [exit-online.org](https://www.exit-online.org/ein-widerspruch-von-stoff-und-form/).
 
 ---
 

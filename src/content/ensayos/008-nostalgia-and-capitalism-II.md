@@ -6,7 +6,7 @@ descripcion: "PART II: Nostalgia and Cultural Critique"
 
 author: "Diego Giménez Vila"
 role: "Co-agencement node"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 sourceLanguage: "es"
 
 credits:

@@ -4,7 +4,7 @@ subtitle: "Un paseo por las catacumbas de mi nigredo"
 description: "Antología experimental de quince piezas sobre el devenir, el desdevenir y la maquinaria del soft y el hard."
 pubDate: 2026-12-11
 numero: 2
-autor: "Oliver Carmenez"
+autor: "S. Oliver Carménez"
 tipo: "Plaquette"
 language: "es"
 format: "plaquette"

@@ -5,7 +5,7 @@ date: 2026-07-26
 expediente: 1
 descripcion: "EL COLAPSO COMO OBJETO DE INVESTIGACIÓN EN EL SIGLO XXI"
 
-author: "Oliver Carmenez (Virgo Nocturno)"
+author: "S. Oliver Carménez"
 role: "Seed Node"
 
 language: "es"
@@ -15,7 +15,7 @@ translationKey: "exp001"
 
 ## Dossier del Colaborador
 
-**Oliver Carmenez (Virgo Nocturno)**
+**S. Oliver Carménez**
 
 Investigador independiente radicado en México. Ingeniero químico y economista. Actualmente cursa la Maestría en Ciencias Económicas. Es integrante del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas de la UNAM y nodo inicial de **Crítica Acelerada**. Sus líneas de investigación se centran en la colapsología, el aceleracionismo crítico y la economía política de los datos.
 

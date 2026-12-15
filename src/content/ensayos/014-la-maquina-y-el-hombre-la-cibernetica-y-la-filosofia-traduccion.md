@@ -6,7 +6,7 @@ descripcion: "Una crítica dialéctico-materialista de la mitología cibernétic
 
 author: "A. S. Arséniev, E. V. Iliénkov, V. V. Davýdov"
 role: "TRADUCCIÓN TEÓRICA"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 sourceLanguage: "ru"
 sourceTitle: "Машина и человек, кибернетика и философия"
 sourceUrl: "https://caute.ru/ilyenkov/texts/machomo.html"
@@ -155,7 +155,7 @@ No se trata, por tanto, de limitar las perspectivas del desarrollo de la cibern�
 
 ### Fuente de la traducción
 
-Traducción al español realizada por **Oliver Carmenez** a partir del original ruso de *Машина и человек, кибернетика и философия* («La máquina y el hombre, la cibernética y la filosofía»), disponible en [caute.ru](https://caute.ru/ilyenkov/texts/machomo.html). Publicado originalmente en *La teoría leninista del reflejo y la ciencia contemporánea* [*Léninskaia teoriia otrazhéniia i sovreménnaia nauka*], Moscú, 1966, pp. 263–284.
+Traducción al español realizada por **S. Oliver Carménez** a partir del original ruso de *Машина и человек, кибернетика и философия* («La máquina y el hombre, la cibernética y la filosofía»), disponible en [caute.ru](https://caute.ru/ilyenkov/texts/machomo.html). Publicado originalmente en *La teoría leninista del reflejo y la ciencia contemporánea* [*Léninskaia teoriia otrazhéniia i sovreménnaia nauka*], Moscú, 1966, pp. 263–284.
 
 ---
 

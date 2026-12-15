@@ -6,7 +6,7 @@ descripcion: "Acontecimientos y no-acontecimientos"
 
 author: "Chiiii"
 role: "CONTRIBUTOR"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 
 language: "es"
 translationKey: "exp002"

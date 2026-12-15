@@ -5,7 +5,7 @@ pubDate: 2026-09-17
 numero: 3
 autor: "John Bellamy Foster"
 obra: "La ecología de Marx. Materialismo y naturaleza"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"

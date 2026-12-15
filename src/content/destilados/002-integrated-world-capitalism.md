@@ -5,7 +5,7 @@ pubDate: 2026-09-11
 numero: 2
 autor: "Félix Guattari"
 obra: "Le Capitalisme Mondial Intégré et la révolution moléculaire"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"
@@ -18,7 +18,7 @@ translationKey: "dest002"
 >
 > Guattari, Félix [2004], "2. El capitalismo mundial integrado y la revolución molecular", *Plan sobre el planeta. Capitalismo mundial integrado y revoluciones moleculares*, Madrid, Traficantes de Sueños, pp. 57–74. [PDF](https://traficantes.net/sites/default/files/pdfs/Plan%20sobre%20el%20planeta-TdS.pdf)
 >
-> **Translation:** Oliver Carmenez
+> **Translation:** S. Oliver Carménez
 
 
 Félix Guattari was a French psychoanalyst, philosopher, semiologist, activist, and screenwriter. He founded schizoanalysis and ecosophy. He is known for his collaborations with Gilles Deleuze, particularly *Anti-Oedipus* and *A Thousand Plateaus*, the two volumes of *Capitalism and Schizophrenia*.

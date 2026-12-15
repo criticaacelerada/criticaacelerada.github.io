@@ -6,7 +6,7 @@ descripcion: "Sobre la producción de subjetividad, la transformación de la exp
 
 author: "Félix Guattari"
 role: "TRADUCCIÓN TEÓRICA"
-translator: "Oliver Carmenez"
+translator: "S. Oliver Carménez"
 sourceLanguage: "en"
 sourceTitle: "The Image Machine"
 sourceUrl: "https://www.e-flux.com/notes/6783490/the-image-machine"
@@ -68,7 +68,7 @@ Asistimos, pues, al final de una época del cine, pero surgirán otras vías. La
 
 ### Fuente de la traducción
 
-Traducción al español realizada por **Oliver Carmenez** a partir de la versión inglesa de *The Image Machine*, traducida del francés por Ethan Spigland y publicada en [e-flux](https://www.e-flux.com/notes/6783490/the-image-machine).
+Traducción al español realizada por **S. Oliver Carménez** a partir de la versión inglesa de *The Image Machine*, traducida del francés por Ethan Spigland y publicada en [e-flux](https://www.e-flux.com/notes/6783490/the-image-machine).
 
 ---
 

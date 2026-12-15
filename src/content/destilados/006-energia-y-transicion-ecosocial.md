@@ -5,7 +5,7 @@ pubDate: 2026-11-04
 numero: 6
 autor: "Jorge Riechmann"
 obra: "Nuestra Bandera. Reflexiones críticas en torno a la transición energética"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"

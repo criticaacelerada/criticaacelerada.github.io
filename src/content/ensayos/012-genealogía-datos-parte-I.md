@@ -4,7 +4,7 @@ date: 2026-11-19
 expediente: 12
 descripcion: "Parte I. El capital ya sabía contar: la ancestral novedad de los datos"
 
-author: "Oliver Carmenez"
+author: "S. Oliver Carménez"
 role: "Seed Node"
 
 
@@ -19,7 +19,7 @@ translationKey: "exp012"
 
 ### Sobre el autor
 
-**Oliver Carmenez (Virgo Nocturno)** es un investigador radicado en México. Ingeniero químico y economista, actualmente cursa la Maestría en Ciencias Económicas. Es integrante del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas de la UNAM y nodo inicial de **Crítica Acelerada**. Sus líneas de investigación se centran en la colapsología, el aceleracionismo crítico y la economía política de los datos.
+**S. Oliver Carménez** es un investigador radicado en México. Ingeniero químico y economista, actualmente cursa la Maestría en Ciencias Económicas. Es integrante del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas de la UNAM y nodo inicial de **Crítica Acelerada**. Sus líneas de investigación se centran en la colapsología, el aceleracionismo crítico y la economía política de los datos.
 
 **Substack:** [@virgonocturno](https://substack.com/@virgonocturno)  
 **X:** [@virgonocturno](https://x.com/virgonocturno)  

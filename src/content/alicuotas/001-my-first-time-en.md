@@ -13,7 +13,7 @@ translationKey: "001-mi-primera-vez"
 
 by Christian McDonough
 
-Translator: Oliver Carmenez (Virgo Nocturno)
+Translator: S. Oliver Carménez
 
 The original excerpt appears at [https://burialmagazine.neocities.org/myfirsttime](https://burialmagazine.neocities.org/myfirsttime).
 
@@ -953,7 +953,7 @@ But Turgid in Gills!
 ## Nine responses from Christian McDonough around *My First Time*
 
 **Crítica Acelerada**
-**Interviewer:** Oliver F. (Virgo Nocturno)
+**Interviewer:** S. Oliver Carménez
 
 ---
 

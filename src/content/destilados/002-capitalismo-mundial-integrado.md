@@ -5,7 +5,7 @@ pubDate: 2026-09-11
 numero: 2
 autor: "Félix Guattari"
 obra: "Plan sobre el planeta. Capitalismo mundial integrado y revoluciones moleculares"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"

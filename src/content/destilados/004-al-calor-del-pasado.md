@@ -5,7 +5,7 @@ pubDate: 2026-10-05
 numero: 4
 autor: "Andreas Malm"
 obra: "Capital fósil. El auge del vapor y las raíces del calentamiento global"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"

@@ -32,12 +32,16 @@ export const nodes: NodeProfile[] = [
         slug: "oliver-carmenez",
 
         code: "CA / EDICIÓN",
-        name: "OLIVER CARMENEZ (Virgo Nocturno)",
+        name: "S. Oliver Carménez",
         role: "EDICIÓN E INVESTIGACIÓN",
         status: "ACTIVO",
 
         aliases: [
+            "S. Oliver Carménez",
+            "S. Oliver Carménez (Virgo Nocturno)",
+            "Oliver Carménez",
             "Oliver Carmenez",
+            "Oliver Carmenez (Virgo Nocturno)",
             "Samuel Oliver",
             "SAMUEL OLIVER",
             "OLIVER CARMENEZ (Virgo Nocturno)",

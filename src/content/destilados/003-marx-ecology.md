@@ -5,7 +5,7 @@ pubDate: 2026-09-17
 numero: 3
 autor: "John Bellamy Foster"
 obra: "Marx's Ecology: Materialism and Nature"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"
@@ -18,7 +18,7 @@ translationKey: "dest003"
 >
 > Foster, John Bellamy [2000], *Marx's Ecology: Materialism and Nature*. Introduction, Madrid: El Viejo Topo, pp. 17–45.
 >
-> **Translation:** Oliver Carmenez
+> **Translation:** S. Oliver Carménez
 
 
 **A Brief Profile of the Author's Work**

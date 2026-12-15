@@ -4,7 +4,7 @@ description: "Fragmento de Cunus"
 pubDate: 2026-08-11
 numero: 1
 autor: "Christian McDonough"
-translator: "Oliver Carmenez (Virgo Nocturno)"
+translator: "S. Oliver Carménez"
 tipo: "Fragmento"
 language: "es"
 translationKey: "001-mi-primera-vez"
@@ -15,7 +15,7 @@ translationKey: "001-mi-primera-vez"
 
 Por Christian McDonough
 
-Traducción: Oliver Carmenez
+Traducción: S. Oliver Carménez
 
 El extracto original aparece en [https://burialmagazine.neocities.org/myfirsttime](https://burialmagazine.neocities.org/myfirsttime).
 
@@ -954,7 +954,7 @@ Arrugado en Camalandia
 ## Nueve respuestas de Christian McDonough en torno a *Mi primera vez*
 
 **Crítica Acelerada**
-**Entrevistador:** Oliver F. (Virgo Nocturno)
+**Entrevistador:** S. Oliver Carménez
 
 ---
 

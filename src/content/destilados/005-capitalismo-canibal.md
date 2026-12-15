@@ -5,7 +5,7 @@ pubDate: 2026-10-21
 numero: 5
 autor: "Nancy Fraser"
 obra: "Capítulo 1"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"

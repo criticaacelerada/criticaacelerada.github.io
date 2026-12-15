@@ -5,7 +5,7 @@ pubDate: 2026-08-06
 numero: 1
 autor: "Nick Bostrom y Milan Ćirković"
 obra: "Riesgos Catastróficos Globales"
-destiladoPor: "Oliver Carmenez (Virgo Nocturno)"
+destiladoPor: "S. Oliver Carménez"
 
 credits:
   - node: "oliver-carmenez"
