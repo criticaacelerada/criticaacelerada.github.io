@@ -30,7 +30,7 @@ video:
 
 ### Sobre los autores
 
-**H. W. Gámez** es doctor en Filosofía por la Universitat de Barcelona y se ha especializado en filosofía moderna, filosofía de la religión y pesimismo alemán. Es autor de *El peor de los mundos. La escuela pesimista frente al problema del mal y la redención* (Publicacions de la Universitat de València) y de *Pesimismo absoluto. Una crítica radical de la esperanza* (Sequitur). Forma parte del comité editorial de la revista *Hénadas* y colabora con la Sociedad Iberoamericana de Estudios sobre Pesimismo y con la revista *Mainländeriana*. **S. Oliver Carménez** es ingeniero químico, economista, investigador independiente radicado en México y editor de Crítica Acelerada; sus líneas de investigación abarcan la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo.
+**H. W. Gámez** es doctor en Filosofía por la Universitat de Barcelona y se ha especializado en filosofía moderna, filosofía de la religión y pesimismo alemán. Es autor de [*El peor de los mundos. La escuela pesimista frente al problema del mal y la redención*](https://a.co/d/0ivOOmOz) (Publicacions de la Universitat de València) y de [*Pesimismo absoluto. Una crítica radical de la esperanza*](https://a.co/d/034A7gqy) (Sequitur). Forma parte del comité editorial de la revista *Hénadas* y colabora con la Sociedad Iberoamericana de Estudios sobre Pesimismo y con la revista *Mainländeriana*. **S. Oliver Carménez** es ingeniero químico, economista, investigador independiente radicado en México y editor de Crítica Acelerada; sus líneas de investigación abarcan la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo.
 
 ---
 
