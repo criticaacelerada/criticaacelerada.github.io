@@ -2,7 +2,7 @@
 title: "¿Imaginar para qué? Capitalismo, colapso y pesimismo filosófico"
 date: 2026-12-15
 expediente: 16
-descripcion: "Sobre la distinción entre pesimismo de indignación y pesimismo filosófico, la función metafísica de la crisis y el colapso capitalista. Con escolio de S. Oliver Carménez."
+descripcion: "Sobre la distinción entre pesimismo de indignación y pesimismo filosófico, la función metafísica de la crisis y el colapso capitalista."
 
 author: "H. W. Gámez (con escolio de S. Oliver Carménez)"
 role: "ENSAYO Y ESCOLIO"
@@ -30,13 +30,9 @@ video:
 
 ### Sobre los autores
 
-**H. W. Gámez** es doctor en Filosofía por la Universidad de Barcelona y autor de *El peor de los mundos* y *Pesimismo absoluto*. Su trabajo examina la tradición del pesimismo filosófico, la metafísica de la voluntad y sus tensiones frente al materialismo y la historia. **S. Oliver Carménez** es ingeniero químico, economista, investigador independiente radicado en México y editor de Crítica Acelerada; sus líneas de investigación abarcan la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo.
+**H. W. Gámez** es doctor en Filosofía por la Universitat de Barcelona y se ha especializado en filosofía moderna, filosofía de la religión y pesimismo alemán. Es autor de *El peor de los mundos. La escuela pesimista frente al problema del mal y la redención* (Publicacions de la Universitat de València) y de *Pesimismo absoluto. Una crítica radical de la esperanza* (Sequitur). Forma parte del comité editorial de la revista *Hénadas* y colabora con la Sociedad Iberoamericana de Estudios sobre Pesimismo y con la revista *Mainländeriana*. **S. Oliver Carménez** es ingeniero químico, economista, investigador independiente radicado en México y editor de Crítica Acelerada; sus líneas de investigación abarcan la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo.
 
 ---
-
-## ¿Imaginar para qué? Capitalismo, colapso y pesimismo filosófico
-
-***Texto de H. W. Gámez · Escolio de S. Oliver Carménez***
 
 A partir de la charla del 9 de diciembre de 2026 en [*KOlapsando* (Transmisión 010)](/transmisiones/010-aunque-el-capitalismo-colapse-seguiremos-tomando-cafe).
 
