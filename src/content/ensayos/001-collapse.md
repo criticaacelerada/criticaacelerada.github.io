@@ -17,7 +17,7 @@ translationKey: "exp001"
 
 **S. Oliver Carménez**
 
-Independent researcher based in Mexico. Chemical engineer and economist. He is currently pursuing a Master's degree in Economic Sciences. He is a member of the Laboratory for the Study of Transnational Corporations at the Institute for Economic Research (IIEc), National Autonomous University of Mexico (UNAM), and the seed node of **Crítica Acelerada**. His research focuses on collapsology, critical accelerationism, and the political economy of data.
+Editor of Crítica Acelerada. Chemical engineer and economist based in Mexico. His work intersects value-critique, the political economy of data, cybernetics, and machinic materialism to examine the structural exhaustion of capital and technology in the 21st century, outside moral denunciation and political slogans.
 
 **Substack:** [@virgonocturno](https://substack.com/@virgonocturno)  
 **X:** [@virgonocturno](https://x.com/virgonocturno)  

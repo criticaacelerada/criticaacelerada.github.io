@@ -17,7 +17,7 @@ translationKey: "exp001"
 
 **S. Oliver Carménez**
 
-Investigador independiente radicado en México. Ingeniero químico y economista. Actualmente cursa la Maestría en Ciencias Económicas. Es integrante del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas de la UNAM y nodo inicial de **Crítica Acelerada**. Sus líneas de investigación se centran en la colapsología, el aceleracionismo crítico y la economía política de los datos.
+Editor de Crítica Acelerada. Ingeniero químico y economista radicado en México. Su trabajo cruza la crítica del valor, la economía política de los datos, la cibernética y el materialismo maquínico para examinar el desgaste estructural del capital y la técnica en el siglo XXI, fuera de la denuncia moral y la consigna política.
 
 
 **Substack:** [@virgonocturno](https://substack.com/@virgonocturno)  

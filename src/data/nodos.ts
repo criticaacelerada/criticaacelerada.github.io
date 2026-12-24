@@ -1,6 +1,6 @@
 export type NodeProfile = {
     slug: string;
-    code: string;
+    code?: string;
     name: string;
     role: string;
     status: "ACTIVO";
@@ -56,7 +56,7 @@ export const nodes: NodeProfile[] = [
         ],
 
         professional:
-            "Investigador radicado en México, ingeniero químico y economista, actualmente cursa la Maestría en Ciencias Económicas. Es integrante del Laboratorio de Estudios sobre Empresas Transnacionales del Instituto de Investigaciones Económicas (IIEc) de la Universidad Nacional Autónoma de México (UNAM) y editor de Crítica Acelerada. Sus líneas de investigación abordan la colapsología, el aceleracionismo crítico, la economía política de los datos y el ecomarxismo, con especial atención a las transformaciones del capitalismo contemporáneo y a sus dimensiones tecnológicas, ecológicas y sociales.",
+            "Editor de Crítica Acelerada. Ingeniero químico y economista radicado en México. Su trabajo cruza la crítica del valor, la economía política de los datos, la cibernética y el materialismo maquínico para examinar el desgaste estructural del capital y la técnica en el siglo XXI, fuera de la denuncia moral y la consigna política.",
 
 
 
@@ -70,16 +70,15 @@ export const nodes: NodeProfile[] = [
     {
         slug: "diego-gimenez-vila",
 
-        code: "CA / COLABORACIÓN",
-        name: "DIEGO GIMÉNEZ VILA (DAGA)",
-        role: "COLABORADOR",
+        name: "DAGA",
+        role: "Nodo de exégesis",
         status: "ACTIVO",
         location: "VALENCIA · ESPAÑA",
 
         aliases: [
-            "Diego Giménez Vila",
-            "Daga",
             "DAGA",
+            "Daga",
+            "Diego Giménez Vila",
             "Diego Giménez Vila (Daga)",
             "DIEGO GIMÉNEZ VILA (DAGA)",
         ],
@@ -100,7 +99,7 @@ export const nodes: NodeProfile[] = [
         ],
 
         professional:
-            "Diego Giménez Vila (Daga) es doctorando en Filosofía por la Universidad de Valencia, España. Es creador del canal de YouTube Indagando, un espacio en el que comparte análisis, reflexiones y comentarios sobre las lecturas que acompañan su proceso de formación e investigación. Su trabajo se caracteriza por una defensa del eclecticismo y la libertad de pensamiento, entendidos como herramientas fundamentales frente al dogmatismo y como vías para una búsqueda abierta de sentido.",
+            "DAGA es doctorando en Filosofía por la Universidad de Valencia, España. Es creador del canal de YouTube Indagando, un espacio en el que comparte análisis, reflexiones y comentarios sobre las lecturas que acompañan su proceso de formación e investigación. Su trabajo se caracteriza por una defensa del eclecticismo y la libertad de pensamiento, entendidos como herramientas fundamentales frente al dogmatismo y como vías para una búsqueda abierta de sentido.",
 
         parallel: {
             title: "INDAGANDO",

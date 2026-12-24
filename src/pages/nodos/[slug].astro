@@ -48,9 +48,15 @@ const formatCardDate = (date: Date) =>
         <div class="node-header-panel">
           <div class="node-topbar">
             <div class="node-identity">
-              <span class="node-code">{node.code}</span>
-              <span class="node-sep" aria-hidden="true">·</span>
-              <span class="node-role">{node.role}</span>
+              {node.code && (
+                <>
+                  <span class="node-code">{node.code}</span>
+                  <span class="node-sep" aria-hidden="true">·</span>
+                </>
+              )}
+              <span class={node.code ? "node-role" : "node-code"}>
+                {node.role}
+              </span>
             </div>
 
             {
